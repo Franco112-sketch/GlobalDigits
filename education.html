@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Education — Global Digits</title>
+<meta name="theme-color" content="#000000"/>
+<script src="gd-theme.js"></script>
+<link rel="stylesheet" href="gd-services.css"/>
+<link rel="stylesheet" href="gd-ui.css"/>
+<style>.pinCard .kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--s-border);font-size:12.5px}
+.pinCard .kv:first-of-type{border-top:0}.pinCard .kv span:first-child{color:var(--s-text2)}
+.pinCard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pinCard .acts .svcBtn{flex:1;min-width:110px;height:38px;font-size:12px}
+@media print{body.pr .pinCard:not(.printMe),body.pr #buyCard{display:none!important}}</style>
+</head>
+<body>
+<div class="svcWrap">
+  <div class="svcTop">
+    <button class="svcBack" id="backBtn" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <h1>Education</h1>
+    <span class="svcTag live" id="liveTag">Active</span>
+  </div>
+  <div id="gate" class="svcGate hidden">
+    <div class="ic"></div>
+    <h2></h2>
+    <p></p>
+    <button class="svcBtn pri" onclick="location.href='index.html'">Back to Global Digits</button>
+  </div>
+  <div id="app">
+    <div class="svcCard">
+      <h2>Buy an examination PIN</h2>
+      <div class="svcChips" id="bodies" role="group" aria-label="Examination body"><div class="svcSkel" style="width:70%"></div></div>
+      <label class="svcLbl" for="prodSel">Product</label>
+      <select class="svcSel" id="prodSel" disabled><option>Select an examination body</option></select>
+      <div id="priceBox" class="svcNote hidden"></div>
+      <div id="confirmBox" class="hidden"></div>
+      <button class="svcBtn pri block" id="buyBtn" type="button" disabled>Buy PIN</button>
+      <div class="svcMuted" style="margin-top:8px;text-align:center">Your PIN is delivered automatically once the provider confirms it.</div>
+    </div>
+    <div id="pendingCard" class="svcCard hidden"><h2>Awaiting delivery</h2><ul class="svcList" id="pendingList"></ul></div>
+    <div id="pinsCard"><h2 style="font-size:13px;margin:4px 2px 8px">My Education PINs</h2><div id="pins"><div class="svcSkel"></div><div class="svcSkel" style="width:60%"></div></div></div>
+  </div>
+</div>
+<div class="svcToast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="gd-services.js"></script>
+<script src="gd-service-page.js"></script>
+<script>
+GDPage.boot('education',function(P){
+  var $=P.$,esc=P.esc,bodies=[],prods=[],prices={},selBody=null,selProd=null,busy=false;
+
+  function charge(p){return p.charge_type==='percent'?Math.round(p.selling_price*p.charge_value)/100:Number(p.charge_value||0);}
+  function total(p){return Number(p.selling_price)+charge(p);}
+
+  function loadCatalog(){
+    return Promise.all([
+      P.sb.from('gd_exam_bodies').select('code,name').eq('enabled',true).order('sort_order'),
+      P.sb.from('gd_education_products').select('exam_body,product_key,name,exam_year').eq('enabled',true),
+      P.sb.from('gd_service_prices_public').select('product_key,selling_price,charge_type,charge_value').eq('service_key','education')
+    ]).then(function(r){
+      if(r[0].error||r[1].error||r[2].error)throw (r[0].error||r[1].error||r[2].error);
+      bodies=r[0].data||[];prods=r[1].data||[];prices={};(r[2].data||[]).forEach(function(x){prices[x.product_key]=x;});
+      bodies=bodies.filter(function(b){return prods.some(function(p){return p.exam_body===b.code;});});
+      if(!bodies.length){P.err($('bodies'),'No products available','Examination PINs are not available right now.');return;}
+      $('bodies').innerHTML=bodies.map(function(b){return '<button class="svcChip" type="button" aria-pressed="false" data-code="'+esc(b.code)+'">'+esc(b.code)+'</button>';}).join('');
+    }).catch(function(e){console.warn(e);P.err($('bodies'),'Couldn’t load products','Check your connection and try again.',loadCatalog);});
+  }
+  function pickBody(code){
+    selBody=code;selProd=null;
+    [].forEach.call($('bodies').querySelectorAll('.svcChip'),function(c){c.setAttribute('aria-pressed',c.getAttribute('data-code')===code?'true':'false');});
+    var list=prods.filter(function(p){return p.exam_body===code;});
+    var sel=$('prodSel');sel.disabled=false;
+    sel.innerHTML='<option value="">Select a product</option>'+list.map(function(p){
+      var pr=prices[p.product_key];
+      return '<option value="'+esc(p.product_key)+'"'+(pr?'':' disabled')+'>'+esc(p.name)+(p.exam_year?' ('+esc(p.exam_year)+')':'')+(pr?'':' — price not set')+'</option>';
+    }).join('');
+    showPrice();
+  }
+  function showPrice(){
+    var box=$('priceBox'),btn=$('buyBtn');$('confirmBox').classList.add('hidden');
+    selProd=prods.filter(function(p){return p.product_key===$('prodSel').value;})[0]||null;
+    var pr=selProd&&prices[selProd.product_key];
+    if(!pr){box.classList.add('hidden');btn.disabled=true;return;}
+    box.innerHTML='<div style="flex:1"><div>Selling price</div>'+(charge(pr)?'<div>Transaction charge</div>':'')+'<div style="color:var(--s-text);font-weight:700;margin-top:4px">Total</div></div>'+
+      '<div style="text-align:right"><div>'+P.money(pr.selling_price)+'</div>'+(charge(pr)?'<div>'+P.money(charge(pr))+'</div>':'')+'<div style="color:var(--s-text);font-weight:700;margin-top:4px">'+P.money(total(pr))+'</div></div>';
+    box.classList.remove('hidden');btn.disabled=false;btn.textContent='Buy PIN';
+  }
+  function askConfirm(){
+    var pr=prices[selProd.product_key],c=$('confirmBox');
+    c.innerHTML='<div class="svcNote warn"><span>Pay <b>'+P.money(total(pr))+'</b> from your Global Digits wallet for <b>'+esc(selProd.name)+'</b>? Funds are only taken once the order is accepted.</span></div>'+
+      '<div class="svcRow" style="margin-top:8px"><button class="svcBtn" id="cNo" type="button">Cancel</button><button class="svcBtn pri" id="cYes" type="button" style="flex:1">Confirm &amp; pay</button></div>';
+    c.classList.remove('hidden');$('buyBtn').classList.add('hidden');
+    $('cNo').onclick=function(){c.classList.add('hidden');$('buyBtn').classList.remove('hidden');};
+    $('cYes').onclick=purchase;
+  }
+  function purchase(){
+    if(busy)return;busy=true;var y=$('cYes');y.disabled=true;y.textContent='Processing…';
+    P.call('education','purchase_pin',{product_key:selProd.product_key}).then(function(r){
+      busy=false;$('confirmBox').classList.add('hidden');$('buyBtn').classList.remove('hidden');
+      if(!r.ok){P.toast(r.message||'Could not complete the purchase');return;}
+      P.toast(r.status==='success'?'PIN delivered':'Order received — awaiting delivery');
+      loadMine();
+    });
+  }
+
+  function loadMine(){
+    Promise.all([
+      P.sb.from('gd_education_pins').select('id,exam_body,product_name,exam_year,pin,serial_number,delivery_status,delivered_at,order:gd_service_orders(reference,created_at)').eq('user_id',P.uid).order('delivered_at',{ascending:false}).limit(50),
+      P.sb.from('gd_my_service_orders').select('id,product_key,reference,status,created_at').eq('service_key','education').in('status',['pending','processing']).order('created_at',{ascending:false}).limit(10)
+    ]).then(function(r){
+      if(r[0].error){P.err($('pins'),'Couldn’t load your PINs','Please try again.',loadMine);return;}
+      var pend=r[1].data||[];
+      $('pendingCard').classList.toggle('hidden',!pend.length);
+      $('pendingList').innerHTML=pend.map(function(o){return '<li><span>'+esc(o.reference)+'</span>'+P.statusPill(o.status)+'</li>';}).join('');
+      var rows=r[0].data||[];
+      if(!rows.length){$('pins').innerHTML='<div class="svcCard svcEmpty"><b>No PINs yet</b>PINs you buy appear here after delivery.</div>';return;}
+      $('pins').innerHTML=rows.map(function(p){
+        // CHECK RESULT appears only for rows that exist in gd_education_pins, i.e. after confirmed provider delivery.
+        var delivered=p.delivery_status==='delivered';
+        return '<div class="svcCard pinCard" data-id="'+esc(p.id)+'">'+
+          '<div class="kv"><span>Examination body</span><span>'+esc(p.exam_body)+'</span></div>'+
+          '<div class="kv"><span>Product</span><span>'+esc(p.product_name)+'</span></div>'+
+          (p.exam_year?'<div class="kv"><span>Examination year</span><span>'+esc(p.exam_year)+'</span></div>':'')+
+          '<div class="kv"><span>PIN</span><span class="svcPin">'+esc(p.pin)+'</span></div>'+
+          (p.serial_number?'<div class="kv"><span>Serial number</span><span class="svcPin">'+esc(p.serial_number)+'</span></div>':'')+
+          '<div class="kv"><span>Transaction reference</span><span>'+esc(p.order&&p.order.reference||'')+'</span></div>'+
+          '<div class="kv"><span>Purchase date</span><span>'+esc(P.date(p.order&&p.order.created_at||p.delivered_at))+'</span></div>'+
+          '<div class="kv"><span>Delivery status</span><span>'+P.statusPill(delivered?'success':'pending').replace('>success<','>Delivered<')+'</span></div>'+
+          '<div class="acts noPrint"><button class="svcBtn" data-a="pin" type="button">Copy PIN</button>'+
+          (p.serial_number?'<button class="svcBtn" data-a="serial" type="button">Copy serial</button>':'')+
+          '<button class="svcBtn" data-a="print" type="button">Print receipt</button>'+
+          (delivered?'<button class="svcBtn pri" data-a="check" type="button">CHECK RESULT</button>':'')+'</div></div>';
+      }).join('');
+      $('pins')._rows=rows;
+    },function(){P.err($('pins'),'Couldn’t load your PINs','Please try again.',loadMine);});
+  }
+
+  $('bodies').addEventListener('click',function(e){var c=e.target.closest('.svcChip');if(c)pickBody(c.getAttribute('data-code'));});
+  $('prodSel').addEventListener('change',showPrice);
+  $('buyBtn').addEventListener('click',function(){if(selProd)askConfirm();});
+  $('pins').addEventListener('click',function(e){
+    var b=e.target.closest('[data-a]');if(!b)return;
+    var card=b.closest('.pinCard'),row=($('pins')._rows||[]).filter(function(x){return x.id===card.getAttribute('data-id');})[0];if(!row)return;
+    var a=b.getAttribute('data-a');
+    if(a==='pin')P.copy(row.pin);
+    else if(a==='serial')P.copy(row.serial_number);
+    else if(a==='print'){document.body.classList.add('pr');card.classList.add('printMe');window.print();setTimeout(function(){document.body.classList.remove('pr');card.classList.remove('printMe');},500);}
+    else if(a==='check')location.href='check-result.html?body='+encodeURIComponent(row.exam_body)+'&pin='+encodeURIComponent(row.id);
+  });
+  loadCatalog();loadMine();
+});
+</script>
+</body>
+</html>

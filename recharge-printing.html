@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Recharge Printing — Global Digits</title>
+<meta name="theme-color" content="#000000"/>
+<script src="gd-theme.js"></script>
+<link rel="stylesheet" href="gd-services.css"/>
+<link rel="stylesheet" href="gd-ui.css"/>
+<style>.cardsGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rcCard{border:1px dashed var(--s-border);border-radius:10px;padding:10px;font-size:11px;break-inside:avoid}
+.rcCard .net{font-weight:700;font-size:12px;display:flex;justify-content:space-between}
+.rcCard .pin{font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.08em;margin:6px 0;word-break:break-all}
+.rcCard .sn{color:var(--s-text2)}
+@media print{#hist,.noPrint,#gate,.svcTop{display:none!important}.cardsGrid{grid-template-columns:repeat(3,1fr)}.rcCard{border-color:#000}}</style>
+</head>
+<body>
+<div class="svcWrap">
+  <div class="svcTop">
+    <button class="svcBack" id="backBtn" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <h1>Recharge Printing</h1>
+    <span class="svcTag live" id="liveTag">Active</span>
+  </div>
+  <div id="gate" class="svcGate hidden">
+    <div class="ic"></div>
+    <h2></h2>
+    <p></p>
+    <button class="svcBtn pri" onclick="location.href='index.html'">Back to Global Digits</button>
+  </div>
+  <div id="app">
+    <div class="svcCard">
+      <h2>Generate recharge cards</h2>
+      <label class="svcLbl">Network</label>
+      <div class="svcChips" id="nets" role="group" aria-label="Network"><div class="svcSkel" style="width:70%"></div></div>
+      <label class="svcLbl" for="denSel">Denomination</label>
+      <select class="svcSel" id="denSel" disabled><option>Select a network</option></select>
+      <label class="svcLbl" for="qty">Quantity</label>
+      <input class="svcIn" id="qty" inputmode="numeric" value="1" autocomplete="off"/>
+      <div id="sumBox" class="svcNote hidden"></div>
+      <div id="confirmBox" class="hidden"></div>
+      <button class="svcBtn pri block" id="goBtn" type="button" disabled>Generate cards</button>
+      <div class="svcMuted" style="margin-top:8px;text-align:center">Only PINs issued by the authorized provider are shown. Nothing is generated locally.</div>
+    </div>
+    <div class="svcCard hidden" id="prevCard">
+      <h2 id="prevTitle">Generated cards</h2>
+      <div class="svcRow noPrint" style="margin-bottom:10px;flex-wrap:wrap"><button class="svcBtn sm" id="printBtn" type="button">Print cards</button><button class="svcBtn sm" id="sheetBtn" type="button">Download sheet</button><button class="svcBtn sm" id="csvBtn" type="button">Download CSV</button></div>
+      <div id="cards" class="cardsGrid"></div>
+    </div>
+    <div class="svcCard noPrint"><h2>My recharge printing orders</h2><ul class="svcList" id="hist"><li><div class="svcSkel" style="width:100%"></div></li></ul></div>
+  </div>
+</div>
+<div class="svcToast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="gd-services.js"></script>
+<script src="gd-service-page.js"></script>
+<script>
+GDPage.boot('recharge_printing',function(P){
+  var $=P.$,esc=P.esc,nets=[],dens=[],prices={},cur=null,den=null,cards=[],busy=false;
+  function pkey(n,a){return n+'_'+Number(a);}
+  function qty(){var q=parseInt($('qty').value,10);return q>0?q:0;}
+  function load(){
+    Promise.all([
+      P.sb.from('gd_recharge_networks').select('code,name').eq('enabled',true).order('sort_order'),
+      P.sb.from('gd_recharge_denominations').select('network_code,amount').eq('enabled',true).order('amount'),
+      P.sb.from('gd_service_prices_public').select('product_key,selling_price,charge_type,charge_value').eq('service_key','recharge_printing')
+    ]).then(function(r){
+      if(r[0].error||r[1].error||r[2].error)throw (r[0].error||r[1].error||r[2].error);
+      nets=r[0].data||[];dens=r[1].data||[];prices={};(r[2].data||[]).forEach(function(x){prices[x.product_key]=x;});
+      if(!nets.length){P.err($('nets'),'No networks available','Recharge printing is not available right now.');return;}
+      $('nets').innerHTML=nets.map(function(n){return '<button class="svcChip" type="button" aria-pressed="false" data-code="'+esc(n.code)+'">'+esc(n.name)+'</button>';}).join('');
+    }).catch(function(e){console.warn(e);P.err($('nets'),'Couldn’t load networks','Check your connection and try again.',load);});
+  }
+  function pick(code){
+    cur=nets.filter(function(n){return n.code===code;})[0]||null;den=null;
+    [].forEach.call($('nets').querySelectorAll('.svcChip'),function(c){c.setAttribute('aria-pressed',c.getAttribute('data-code')===code?'true':'false');});
+    var list=dens.filter(function(d){return d.network_code===code;});
+    var s=$('denSel');s.disabled=false;
+    s.innerHTML='<option value="">Select denomination</option>'+list.map(function(d){var pr=prices[pkey(code,d.amount)];return '<option value="'+d.amount+'"'+(pr?'':' disabled')+'>'+P.money(d.amount)+(pr?'':' — price not set')+'</option>';}).join('');
+    refresh();
+  }
+  function unit(){var pr=cur&&den!=null?prices[pkey(cur.code,den)]:null;if(!pr)return null;var c=pr.charge_type==='percent'?Math.round(pr.selling_price*pr.charge_value)/100:Number(pr.charge_value||0);return Number(pr.selling_price)+c;}
+  function refresh(){
+    $('confirmBox').classList.add('hidden');$('goBtn').classList.remove('hidden');
+    var d=$('denSel').value;den=d===''?null:Number(d);
+    var u=unit(),q=qty(),ok=u!=null&&q>=1&&q<=100;
+    $('goBtn').disabled=!ok;
+    var b=$('sumBox');
+    if(ok){b.innerHTML='<div style="flex:1"><div>'+q+' × '+esc(cur.name)+' '+P.money(den)+'</div><div style="color:var(--s-text);font-weight:700;margin-top:4px">Total</div></div><div style="text-align:right"><div>'+P.money(u)+' each</div><div style="color:var(--s-text);font-weight:700;margin-top:4px">'+P.money(u*q)+'</div></div>';b.classList.remove('hidden');}
+    else b.classList.add('hidden');
+  }
+  function confirm(){
+    var el=$('confirmBox');
+    el.innerHTML='<div class="svcNote warn"><span>Generate <b>'+qty()+'</b> × <b>'+esc(cur.name)+' '+P.money(den)+'</b> for <b>'+P.money(unit()*qty())+'</b> from your wallet? Funds are only taken once the provider accepts the order.</span></div>'+
+      '<div class="svcRow" style="margin-top:8px"><button class="svcBtn" id="cNo" type="button">Cancel</button><button class="svcBtn pri" id="cYes" type="button" style="flex:1">Confirm &amp; pay</button></div>';
+    el.classList.remove('hidden');$('goBtn').classList.add('hidden');$('cNo').onclick=refresh;$('cYes').onclick=submit;
+  }
+  function submit(){
+    if(busy)return;busy=true;var y=$('cYes');y.disabled=true;y.textContent='Processing…';
+    P.call('recharge_printing','generate_cards',{network:cur.code,denomination:den,quantity:qty()}).then(function(r){
+      busy=false;refresh();
+      if(!r.ok){P.toast(r.message||'Could not generate cards');return;}
+      P.toast(r.status==='success'?'Cards generated':'Order received — awaiting provider');
+      hist();if(r.order_id&&r.status==='success')showCards(r.order_id);
+    });
+  }
+  function showCards(orderId){
+    P.sb.from('gd_recharge_cards').select('network_code,denomination,pin,serial_number').eq('order_id',orderId).eq('user_id',P.uid).then(function(r){
+      if(r.error||!r.data||!r.data.length){P.toast('No cards available for this order yet');return;}
+      cards=r.data;$('prevTitle').textContent=cards.length+' card'+(cards.length>1?'s':'')+' ready';
+      $('cards').innerHTML=cards.map(function(c){return '<div class="rcCard"><div class="net"><span>'+esc(String(c.network_code).toUpperCase())+'</span><span>'+P.money(c.denomination)+'</span></div><div class="pin">'+esc(c.pin)+'</div><div class="sn">S/N: '+esc(c.serial_number)+'</div></div>';}).join('');
+      $('prevCard').classList.remove('hidden');$('prevCard').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  }
+  function dl(name,mime,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+  function hist(){
+    P.sb.from('gd_my_service_orders').select('id,reference,details,amount,status,created_at').eq('service_key','recharge_printing').order('created_at',{ascending:false}).limit(15).then(function(r){
+      var el=$('hist');
+      if(r.error){el.innerHTML='<li class="svcMuted">Couldn’t load orders.</li>';return;}
+      if(!r.data.length){el.innerHTML='<li class="svcMuted">No recharge printing orders yet.</li>';return;}
+      el.innerHTML=r.data.map(function(o){var d=o.details||{};
+        return '<li><span><b>'+esc(String(d.network||'').toUpperCase())+' '+esc(d.denomination?P.money(d.denomination):'')+' × '+esc(d.quantity||'')+'</b><br><span class="svcMuted">'+esc(o.reference)+'<br>'+esc(P.date(o.created_at))+'</span></span><span style="text-align:right">'+P.money(o.amount)+'<br>'+P.statusPill(o.status)+(o.status==='success'?'<br><button class="svcBtn sm" style="height:30px;margin-top:6px" data-view="'+esc(o.id)+'" type="button">View cards</button>':'')+'</span></li>';}).join('');
+    });
+  }
+  $('nets').addEventListener('click',function(e){var c=e.target.closest('.svcChip');if(c)pick(c.getAttribute('data-code'));});
+  $('denSel').addEventListener('change',refresh);$('qty').addEventListener('input',refresh);
+  $('goBtn').addEventListener('click',function(){if(!$('goBtn').disabled)confirm();});
+  $('hist').addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(b)showCards(b.getAttribute('data-view'));});
+  $('printBtn').onclick=function(){window.print();};
+  $('csvBtn').onclick=function(){if(!cards.length)return;dl('recharge-cards.csv','text/csv','network,denomination,serial_number,pin\n'+cards.map(function(c){return [c.network_code,c.denomination,c.serial_number,c.pin].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(',');}).join('\n'));};
+  $('sheetBtn').onclick=function(){if(!cards.length)return;
+    var h='<!doctype html><meta charset="utf-8"><title>Recharge cards</title><style>body{font-family:Arial,sans-serif;margin:16px}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.c{border:1px dashed #000;padding:10px;font-size:11px;break-inside:avoid}.p{font:bold 14px monospace;letter-spacing:.08em;margin:6px 0}</style><div class="g">'+
+      cards.map(function(c){return '<div class="c"><b>'+esc(String(c.network_code).toUpperCase())+' '+P.money(c.denomination)+'</b><div class="p">'+esc(c.pin)+'</div>S/N: '+esc(c.serial_number)+'</div>';}).join('')+'</div>';
+    dl('recharge-sheet.html','text/html',h);};
+  load();hist();
+});
+</script>
+</body>
+</html>

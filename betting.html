@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Betting — Global Digits</title>
+<meta name="theme-color" content="#000000"/>
+<script src="gd-theme.js"></script>
+<link rel="stylesheet" href="gd-services.css"/>
+<link rel="stylesheet" href="gd-ui.css"/>
+<style></style>
+</head>
+<body>
+<div class="svcWrap">
+  <div class="svcTop">
+    <button class="svcBack" id="backBtn" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <h1>Betting</h1>
+    <span class="svcTag live" id="liveTag">Active</span>
+  </div>
+  <div id="gate" class="svcGate hidden">
+    <div class="ic"></div>
+    <h2></h2>
+    <p></p>
+    <button class="svcBtn pri" onclick="location.href='index.html'">Back to Global Digits</button>
+  </div>
+  <div id="app">
+    <div class="svcCard">
+      <h2>Fund a betting account</h2>
+      <label class="svcLbl">Betting platform</label>
+      <div class="svcChips" id="plats" role="group" aria-label="Betting platform"><div class="svcSkel" style="width:70%"></div></div>
+      <label class="svcLbl" for="acct" id="acctLbl">Betting account ID</label>
+      <input class="svcIn" id="acct" autocomplete="off" inputmode="text" placeholder="Your registered account ID"/>
+      <label class="svcLbl" for="amt">Amount (₦)</label>
+      <input class="svcIn" id="amt" inputmode="numeric" autocomplete="off" placeholder="Enter amount"/>
+      <div class="svcMuted" id="limits" style="margin-top:4px"></div>
+      <div id="sumBox" class="svcNote hidden"></div>
+      <div id="confirmBox" class="hidden"></div>
+      <button class="svcBtn pri block" id="goBtn" type="button" disabled>Continue</button>
+    </div>
+    <div class="svcCard"><h2>My betting transactions</h2><ul class="svcList" id="hist"><li><div class="svcSkel" style="width:100%"></div></li></ul></div>
+  </div>
+</div>
+<div class="svcToast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="gd-services.js"></script>
+<script src="gd-service-page.js"></script>
+<script>
+GDPage.boot('betting',function(P){
+  var $=P.$,esc=P.esc,plats=[],cur=null,busy=false;
+  function chg(p,a){return p.charge_type==='percent'?Math.round(a*p.charge_value)/100:Number(p.charge_value||0);}
+  function amount(){var v=Number(String($('amt').value).replace(/[^0-9.]/g,''));return isFinite(v)?v:0;}
+  function load(){
+    P.sb.from('gd_betting_platforms').select('code,name,min_amount,max_amount,charge_type,charge_value,id_label').eq('enabled',true).order('sort_order').then(function(r){
+      if(r.error)throw r.error;plats=r.data||[];
+      if(!plats.length){P.err($('plats'),'No platforms available','Betting platforms are not available right now.');return;}
+      $('plats').innerHTML=plats.map(function(p){return '<button class="svcChip" type="button" aria-pressed="false" data-code="'+esc(p.code)+'">'+esc(p.name)+'</button>';}).join('');
+    }).catch(function(e){console.warn(e);P.err($('plats'),'Couldn’t load platforms','Check your connection and try again.',load);});
+  }
+  function pick(code){
+    cur=plats.filter(function(p){return p.code===code;})[0]||null;
+    [].forEach.call($('plats').querySelectorAll('.svcChip'),function(c){c.setAttribute('aria-pressed',c.getAttribute('data-code')===code?'true':'false');});
+    if(!cur)return;$('acctLbl').textContent=cur.id_label||'Betting account ID';
+    $('limits').textContent='Min '+P.money(cur.min_amount)+' · Max '+P.money(cur.max_amount);
+    refresh();
+  }
+  function valid(){
+    if(!cur)return false;var a=amount();
+    return /\S{3,}/.test($('acct').value)&&a>=Number(cur.min_amount)&&a<=Number(cur.max_amount);
+  }
+  function refresh(){
+    $('confirmBox').classList.add('hidden');$('goBtn').classList.remove('hidden');
+    var ok=valid();$('goBtn').disabled=!ok;
+    var box=$('sumBox');
+    if(cur&&amount()>0&&ok){var c=chg(cur,amount());
+      box.innerHTML='<div style="flex:1"><div>Funding amount</div><div>Transaction charge</div><div style="color:var(--s-text);font-weight:700;margin-top:4px">Total</div></div><div style="text-align:right"><div>'+P.money(amount())+'</div><div>'+P.money(c)+'</div><div style="color:var(--s-text);font-weight:700;margin-top:4px">'+P.money(amount()+c)+'</div></div>';
+      box.classList.remove('hidden');}
+    else box.classList.add('hidden');
+  }
+  function confirm(){
+    var a=amount(),c=chg(cur,a),el=$('confirmBox');
+    el.innerHTML='<div class="svcNote warn"><span>Fund <b>'+esc(cur.name)+'</b> account <b>'+esc($('acct').value.trim())+'</b> with <b>'+P.money(a)+'</b> (total '+P.money(a+c)+')? Check the account ID — funding cannot be reversed once the provider accepts it.</span></div>'+
+      '<div class="svcRow" style="margin-top:8px"><button class="svcBtn" id="cNo" type="button">Cancel</button><button class="svcBtn pri" id="cYes" type="button" style="flex:1">Confirm &amp; pay</button></div>';
+    el.classList.remove('hidden');$('goBtn').classList.add('hidden');
+    $('cNo').onclick=refresh;$('cYes').onclick=submit;
+  }
+  function submit(){
+    if(busy)return;busy=true;var y=$('cYes');y.disabled=true;y.textContent='Processing…';
+    P.call('betting','fund_account',{platform:cur.code,account_id:$('acct').value.trim(),amount:amount()}).then(function(r){
+      busy=false;refresh();
+      if(!r.ok){P.toast(r.message||'Could not complete funding');return;}
+      P.toast(r.status==='success'?'Account funded':'Order received — awaiting provider confirmation');
+      $('amt').value='';refresh();hist();
+    });
+  }
+  function hist(){
+    P.sb.from('gd_my_service_orders').select('reference,details,amount,charge,status,created_at,failure_reason').eq('service_key','betting').order('created_at',{ascending:false}).limit(15).then(function(r){
+      var el=$('hist');
+      if(r.error){el.innerHTML='<li class="svcMuted">Couldn’t load transactions.</li>';return;}
+      if(!r.data.length){el.innerHTML='<li class="svcMuted">No betting transactions yet.</li>';return;}
+      el.innerHTML=r.data.map(function(o){var d=o.details||{};
+        return '<li><span><b>'+esc(d.platform_name||d.platform||'Betting')+'</b><br><span class="svcMuted">'+esc(d.account_id?'••••'+String(d.account_id).slice(-3):'')+' · '+esc(o.reference)+'<br>'+esc(P.date(o.created_at))+'</span></span><span style="text-align:right">'+P.money(o.amount)+'<br>'+P.statusPill(o.status)+'</span></li>';}).join('');
+    });
+  }
+  $('plats').addEventListener('click',function(e){var c=e.target.closest('.svcChip');if(c)pick(c.getAttribute('data-code'));});
+  $('acct').addEventListener('input',refresh);$('amt').addEventListener('input',refresh);
+  $('goBtn').addEventListener('click',function(){if(valid())confirm();});
+  load();hist();
+});
+</script>
+</body>
+</html>

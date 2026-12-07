@@ -1,0 +1,56 @@
+/* Global Digits — new service pages (monochrome, compact). Uses the existing theme tokens from gd-theme.js;
+   the fallbacks below only apply if the token script is missing. */
+:root{
+  --s-bg:var(--gd-bg);--s-surface:var(--gd-surface);--s-surface2:var(--gd-surface-2);
+  --s-text:var(--gd-text);--s-text2:var(--gd-text-2);--s-border:var(--gd-border);--s-on:var(--gd-on-accent);
+  --s-ok:var(--gd-ok);--s-warn:var(--gd-warn);--s-bad:var(--gd-err);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--s-bg);color:var(--s-text);font-family:var(--gd-font,"Figtree","Helvetica Neue",Arial,system-ui,sans-serif);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+.svcWrap{max-width:560px;margin:0 auto;padding:12px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+.svcTop{display:flex;align-items:center;gap:10px;height:48px;margin-bottom:6px}
+.svcBack{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--s-border);background:transparent;cursor:pointer}
+.svcTop h1{margin:0;font-size:16px;font-weight:700;flex:1}
+.svcTag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--s-border);color:var(--s-text2)}
+.svcTag.live{color:var(--s-ok);border-color:currentColor}
+.svcCard{background:var(--s-surface);border:1px solid var(--s-border);border-radius:16px;padding:14px;margin-bottom:12px}
+.svcCard h2{margin:0 0 8px;font-size:13px;font-weight:700}
+.svcMuted{color:var(--s-text2);font-size:12px}
+.svcLbl{display:block;margin:10px 0 5px;font-size:11.5px;font-weight:600;color:var(--s-text2)}
+.svcIn,.svcSel{width:100%;height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--s-border);background:var(--s-surface2);outline:none}
+.svcIn:focus,.svcSel:focus{border-color:var(--s-text)}
+.svcRow{display:flex;gap:8px;align-items:center}
+.svcRow .svcIn{flex:1;min-width:0}
+.svcBtn{height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--s-border);background:transparent;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.svcBtn.pri{background:var(--s-text);color:var(--s-on);border-color:var(--s-text)}
+.svcBtn.sm{height:42px;padding:0 12px;font-size:12px}
+.svcBtn[disabled]{opacity:.45;cursor:not-allowed}
+.svcBtn.block{width:100%;margin-top:14px}
+.svcChips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.svcChips::-webkit-scrollbar{display:none}
+.svcChip{flex:0 0 auto;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--s-border);background:transparent;font-weight:600;font-size:12.5px;cursor:pointer}
+.svcChip[aria-pressed="true"]{background:var(--s-text);color:var(--s-on);border-color:var(--s-text)}
+.svcSteps{margin:6px 0 0;padding-left:18px}
+.svcSteps li{margin:5px 0;font-size:12.5px;color:var(--s-text2)}
+.svcNote{display:flex;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--s-border);background:var(--s-surface2);font-size:12px;color:var(--s-text2);margin-top:10px}
+.svcNote.warn{border-color:var(--s-warn)}
+.svcEmpty,.svcErr{text-align:center;padding:26px 12px;color:var(--s-text2);font-size:12.5px}
+.svcErr b,.svcEmpty b{display:block;color:var(--s-text);font-size:14px;margin-bottom:4px}
+.svcList{list-style:none;margin:0;padding:0}
+.svcList li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--s-border);font-size:12.5px}
+.svcList li:first-child{border-top:0}
+.svcPill{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.svcPill.success{color:var(--s-ok)}.svcPill.pending,.svcPill.processing{color:var(--s-warn)}.svcPill.failed,.svcPill.refunded{color:var(--s-bad)}
+.svcSkel{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--s-surface2),var(--s-border),var(--s-surface2));background-size:200% 100%;animation:svcSk 1.2s infinite;margin:10px 0}
+@keyframes svcSk{to{background-position:-200% 0}}
+.svcToast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--s-text);color:var(--s-on);padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600;transition:.2s;z-index:50}
+.svcToast.show{opacity:1;transform:translate(-50%,0)}
+.svcGate{text-align:center;padding:48px 12px}
+.svcGate .ic{width:56px;height:56px;margin:0 auto 14px;border-radius:18px;border:1px solid var(--s-border);display:grid;place-items:center}
+.svcGate h2{margin:0 0 6px;font-size:18px}
+.svcGate p{margin:0 auto 18px;max-width:300px;color:var(--s-text2);font-size:13px}
+.svcPin{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+.hidden{display:none!important}
+@media print{body{background:#fff;color:#000}.svcTop,.svcBtn,.noPrint{display:none!important}.svcCard{border-color:#999;background:#fff}}
+@media (prefers-reduced-motion:reduce){.svcSkel{animation:none}.svcToast{transition:none}}

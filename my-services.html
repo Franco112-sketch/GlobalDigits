@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>My Services — Global Digits</title>
+<meta name="theme-color" content="#000000"/>
+<script src="gd-theme.js"></script>
+<link rel="stylesheet" href="gd-services.css"/>
+<link rel="stylesheet" href="gd-ui.css"/>
+<style></style>
+</head>
+<body>
+<div class="svcWrap">
+  <div class="svcTop">
+    <button class="svcBack" id="backBtn" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <h1>My Services</h1>
+    
+  </div>
+  <div id="gate" class="svcGate hidden">
+    <div class="ic"></div>
+    <h2></h2>
+    <p></p>
+    <button class="svcBtn pri" onclick="location.href='index.html'">Back to Global Digits</button>
+  </div>
+  <div id="app">
+    <div class="svcChips" id="tabs" role="tablist" aria-label="My services">
+      <button class="svcChip" data-t="pins" aria-pressed="true" type="button">Education PINs</button>
+      <button class="svcChip" data-t="betting" aria-pressed="false" type="button">Betting</button>
+      <button class="svcChip" data-t="printing" aria-pressed="false" type="button">Recharge Printing</button>
+      <button class="svcChip" data-t="results" aria-pressed="false" type="button">Result Checking</button>
+      <button class="svcChip" data-t="all" aria-pressed="false" type="button">All History</button>
+    </div>
+    <div id="list"><div class="svcSkel"></div><div class="svcSkel" style="width:60%"></div></div>
+  </div>
+</div>
+<div class="svcToast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="gd-services.js"></script>
+<script src="gd-service-page.js"></script>
+<script>
+(function(){
+var P=GDPage,$=P.$,esc=P.esc,LBL={betting:'Betting',education:'Education',recharge_printing:'Recharge Printing'};
+window.__gdSvcNoAuto=true;
+P.sb=null;
+function orders(list,empty){
+  if(!list.length)return '<div class="svcCard svcEmpty"><b>'+esc(empty)+'</b></div>';
+  return '<div class="svcCard"><ul class="svcList">'+list.map(function(o){var d=o.details||{};
+    var what=o.service_key==='betting'?(d.platform_name||d.platform||'Betting'):o.service_key==='recharge_printing'?(String(d.network||'').toUpperCase()+' '+(d.denomination?P.money(d.denomination):'')+' × '+(d.quantity||'')):(d.product_key||'Education PIN');
+    return '<li><span><b>'+esc(what)+'</b><br><span class="svcMuted">'+esc(LBL[o.service_key]||o.service_key)+' · '+esc(o.reference)+'<br>'+esc(P.date(o.created_at))+'</span></span><span style="text-align:right">'+P.money(Number(o.amount)+Number(o.charge||0))+'<br>'+P.statusPill(o.status)+'</span></li>';}).join('')+'</ul></div>';
+}
+var views={
+  pins:function(){return P.sb.from('gd_education_pins').select('id,exam_body,product_name,exam_year,pin,serial_number,delivered_at,order:gd_service_orders(reference)').eq('user_id',P.uid).order('delivered_at',{ascending:false}).limit(50).then(function(r){
+    if(r.error)throw r.error;
+    if(!r.data.length)return '<div class="svcCard svcEmpty"><b>No PINs yet</b>Purchased examination PINs appear here after delivery.</div>';
+    return '<div class="svcCard"><ul class="svcList">'+r.data.map(function(p){return '<li><span><b>'+esc(p.product_name)+'</b><br><span class="svcMuted">'+esc(p.exam_body)+(p.exam_year?' · '+esc(p.exam_year):'')+' · '+esc(p.order&&p.order.reference||'')+'<br>'+esc(P.date(p.delivered_at))+'</span></span><span style="text-align:right"><a class="svcBtn sm" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="check-result.html?body='+encodeURIComponent(p.exam_body)+'&pin='+encodeURIComponent(p.id)+'">Check result</a></span></li>';}).join('')+'</ul><div class="svcMuted" style="margin-top:8px">Open <a href="education.html" style="color:inherit">Education</a> to copy a PIN or print a receipt.</div></div>';});},
+  betting:function(){return P.sb.from('gd_my_service_orders').select('*').eq('service_key','betting').order('created_at',{ascending:false}).limit(50).then(function(r){if(r.error)throw r.error;return orders(r.data,'No betting transactions yet');});},
+  printing:function(){return P.sb.from('gd_my_service_orders').select('*').eq('service_key','recharge_printing').order('created_at',{ascending:false}).limit(50).then(function(r){if(r.error)throw r.error;return orders(r.data,'No recharge printing orders yet');});},
+  results:function(){return P.sb.from('gd_result_checks').select('exam_body,created_at').eq('user_id',P.uid).order('created_at',{ascending:false}).limit(50).then(function(r){
+    if(r.error)throw r.error;if(!r.data.length)return '<div class="svcCard svcEmpty"><b>No result checks yet</b>Open <a href="check-result.html" style="color:inherit">Check Result</a> to start.</div>';
+    return '<div class="svcCard"><ul class="svcList">'+r.data.map(function(h){return '<li><span>'+esc(h.exam_body)+' — official portal</span><span class="svcMuted">'+esc(P.date(h.created_at))+'</span></li>';}).join('')+'</ul></div>';});},
+  all:function(){return P.sb.from('gd_my_service_orders').select('*').order('created_at',{ascending:false}).limit(100).then(function(r){if(r.error)throw r.error;return orders(r.data,'No transactions yet');});}
+};
+function show(t){
+  [].forEach.call($('tabs').querySelectorAll('.svcChip'),function(c){c.setAttribute('aria-pressed',c.getAttribute('data-t')===t?'true':'false');});
+  $('list').innerHTML='<div class="svcSkel"></div><div class="svcSkel" style="width:60%"></div>';
+  views[t]().then(function(h){$('list').innerHTML=h;},function(e){console.warn(e);P.err($('list'),'Couldn’t load','Please try again.',function(){show(t);});});
+}
+/* This page is a customer history view (no payment), so it does not use the Coming Soon gate. */
+var back=$('backBtn');if(back)back.onclick=function(){if(history.length>1&&document.referrer)history.back();else location.href='index.html';};
+P.sb=window.supabase.createClient('https://pzronmbvusjwrcizxwef.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6cm9ubWJ2dXNqd3JjaXp4d2VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwNTE0MjUsImV4cCI6MjA5NDYyNzQyNX0.v6bz5YeLWKzRN4g09QYTY0x-ur5KGfeXupglKfTVKwA');
+P.sb.auth.getSession().then(function(s){var ses=s&&s.data&&s.data.session;if(!ses){location.href='index.html';return;}P.uid=ses.user.id;
+  $('tabs').addEventListener('click',function(e){var c=e.target.closest('.svcChip');if(c)show(c.getAttribute('data-t'));});
+  var w=new URLSearchParams(location.search).get('tab');show(views[w]?w:'pins');});
+})();
+</script>
+</body>
+</html>
