@@ -1,0 +1,177 @@
+/* Global Digits — Education page (gd-education.css)
+   Loaded AFTER gd-services.css and gd-ui.css. Everything is scoped to body.edu, so Betting, Recharge Printing
+   and the other pages that share gd-services.css are not affected. Colours come from the existing --s-* / --gd-*
+   theme tokens, so light and dark mode follow the rest of the site. */
+
+body.edu{
+  --e-r:18px;--e-r2:14px;--e-r3:10px;
+  --e-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 34px -20px rgba(0,0,0,.45);
+  --e-ring:var(--s-text);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-feature-settings:"tnum" 1;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────── */
+.edu .eduWrap{max-width:560px;padding-top:max(12px,env(safe-area-inset-top,0px))}
+.edu .eduGrid{display:block}
+.edu .eduCol{min-width:0}
+@media(min-width:980px){
+  .edu .eduWrap{max-width:1040px;padding-left:28px;padding-right:28px}
+  .edu .eduGrid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px;align-items:start}
+  .edu #buyCard{position:sticky;top:16px}
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────── */
+.edu .eduTop{height:56px;margin-bottom:10px;gap:12px}
+.edu .svcBack{width:36px;height:36px;border-radius:12px;transition:background .15s,border-color .15s}
+.edu .svcBack:hover{background:var(--s-surface);border-color:var(--s-text2)}
+.edu .eduTitle{flex:1;min-width:0}
+.edu .eduTitle h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.edu .eduTitle span{display:block;font-size:11.5px;color:var(--s-text2);margin-top:1px}
+.edu .svcTag{padding:3px 10px;font-size:10px}
+.edu .svcTag.live::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:currentColor;vertical-align:1px}
+
+/* ── Cards ──────────────────────────────────────────────────────────── */
+.edu .eduCard{background:var(--s-surface);border:1px solid var(--s-border);border-radius:var(--e-r);padding:18px;margin-bottom:14px;box-shadow:var(--e-shadow)}
+.edu .eduHead{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.edu .eduIcon{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--s-surface2);border:1px solid var(--s-border)}
+.edu .eduHead h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.edu .eduHead p{margin:2px 0 0;font-size:12px;line-height:1.45;color:var(--s-text2)}
+
+/* ── Steps ──────────────────────────────────────────────────────────── */
+.edu .eduStep{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--s-text2)}
+.edu .eduStep i{font-style:normal;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--s-border);font-size:10px;letter-spacing:0;color:var(--s-text)}
+
+/* Examination body cards */
+.edu .eduBodies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.edu .eduBody{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px;border-radius:var(--e-r2);border:1px solid var(--s-border);background:transparent;cursor:pointer;min-width:0;transition:border-color .15s,background .15s,box-shadow .15s,transform .1s}
+.edu .eduBody:hover{border-color:var(--s-text2)}
+.edu .eduBody:active{transform:scale(.985)}
+.edu .eduBody[aria-checked="true"]{border-color:var(--e-ring);background:var(--s-surface2);box-shadow:0 0 0 1px var(--e-ring)}
+.edu .eduBodyCode{font-size:15px;font-weight:800;letter-spacing:.01em}
+.edu .eduBodyName{font-size:10.5px;line-height:1.35;color:var(--s-text2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.edu .eduBodyFrom{margin-top:6px;font-size:11.5px;font-weight:600}
+.edu .eduBodies.single{grid-template-columns:1fr}
+.edu .eduBodies>.svcErr{grid-column:1/-1}
+@media(max-width:380px){.edu .eduBodies{grid-template-columns:1fr}.edu .eduBodyName{min-height:0}}
+
+/* Product list */
+.edu .eduProds{display:flex;flex-direction:column;gap:8px}
+.edu .eduProd{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:var(--e-r2);border:1px solid var(--s-border);background:transparent;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.edu .eduProd:hover:not([disabled]){border-color:var(--s-text2)}
+.edu .eduProd[aria-checked="true"]{border-color:var(--e-ring);background:var(--s-surface2);box-shadow:0 0 0 1px var(--e-ring)}
+.edu .eduProd[disabled]{opacity:.5;cursor:not-allowed}
+.edu .eduRadio{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--s-text2);display:grid;place-items:center;transition:border-color .15s}
+.edu .eduProd[aria-checked="true"] .eduRadio{border-color:var(--e-ring)}
+.edu .eduProd[aria-checked="true"] .eduRadio::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--s-text)}
+.edu .eduProdMain{flex:1;min-width:0}
+.edu .eduProdMain b{display:block;font-size:13px;font-weight:650;line-height:1.3}
+.edu .eduProdMain small{display:block;margin-top:2px;font-size:11px;color:var(--s-text2)}
+.edu .eduProdPrice{font-size:13px;font-weight:700;white-space:nowrap}
+
+/* Price summary */
+.edu .eduSummary{display:block;margin-top:16px;padding:14px;border-radius:var(--e-r2);border:1px solid var(--s-border);background:var(--s-surface2)}
+.edu .eduSummary dl{margin:0}
+.edu .eduSummary .row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--s-text2);padding:3px 0}
+.edu .eduSummary .row dd{margin:0;color:var(--s-text)}
+.edu .eduSummary .tot{margin-top:8px;padding-top:10px;border-top:1px dashed var(--s-border);font-size:14px;font-weight:700;color:var(--s-text)}
+
+/* Buttons */
+.edu .svcBtn{border-radius:var(--e-r3);height:40px;font-weight:650;transition:background .15s,border-color .15s,opacity .15s,transform .1s}
+.edu .svcBtn:hover:not([disabled]){border-color:var(--s-text2)}
+.edu .svcBtn.pri:hover:not([disabled]){opacity:.9}
+.edu .svcBtn:active:not([disabled]){transform:scale(.985)}
+.edu .eduBuy{height:48px;font-size:14px;border-radius:var(--e-r2);margin-top:16px}
+.edu .eduIconBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.edu .eduIconBtn svg{flex:0 0 auto}
+.edu .eduSecure{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:11.5px;color:var(--s-text2);text-align:center}
+
+/* Confirmation */
+.edu .eduConfirm{margin-top:16px;padding:14px;border-radius:var(--e-r2);border:1px solid var(--s-warn);background:var(--s-surface2);font-size:12.5px;line-height:1.5;color:var(--s-text2)}
+.edu .eduConfirm b{color:var(--s-text)}
+.edu .eduConfirm .svcRow{margin-top:12px}
+.edu .eduConfirm .svcBtn{height:44px}
+
+/* Focus (keyboard) */
+.edu button:focus-visible{outline:2px solid var(--e-ring);outline-offset:2px}
+
+/* ── Section headings (outside cards) ───────────────────────────────── */
+.edu .eduSecHead{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 10px}
+.edu .eduSecHead h2{margin:0;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.edu .eduSecHead .svcBtn{height:32px;padding:0 10px;font-size:11.5px}
+
+/* ── Status pills ───────────────────────────────────────────────────── */
+.edu .svcPill{padding:3px 9px;font-size:10px;letter-spacing:.05em}
+
+/* ── Awaiting delivery ──────────────────────────────────────────────── */
+.edu #pendingCard{padding:14px 18px}
+.edu #pendingCard h2{font-size:13px;margin:0 0 4px}
+.edu .eduPend{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--s-border)}
+.edu .eduPend:first-of-type{border-top:0}
+.edu .eduPend div{flex:1;min-width:0;font-size:12.5px}
+.edu .eduPend small{display:block;margin-top:1px;color:var(--s-text2);font-size:11px}
+.edu .eduSpin{width:14px;height:14px;border-radius:50%;border:2px solid var(--s-border);border-top-color:var(--s-warn);animation:eduSpin .9s linear infinite}
+@keyframes eduSpin{to{transform:rotate(360deg)}}
+
+/* ── PIN cards ──────────────────────────────────────────────────────── */
+.edu .pinCard{padding:16px;margin-bottom:12px;border-radius:var(--e-r);box-shadow:var(--e-shadow)}
+.edu .eduPinTop{display:flex;align-items:center;gap:12px}
+.edu .eduBadge{flex:0 0 auto;min-width:46px;height:34px;padding:0 10px;display:grid;place-items:center;border-radius:10px;background:var(--s-text);color:var(--s-on);font-size:11px;font-weight:800;letter-spacing:.04em}
+.edu .eduPinTop div{flex:1;min-width:0}
+.edu .eduPinTop b{display:block;font-size:13.5px;font-weight:700;line-height:1.3}
+.edu .eduPinTop small{display:block;margin-top:1px;font-size:11px;color:var(--s-text2)}
+
+.edu .eduPin{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:var(--e-r2);border:1px solid var(--s-border);background:var(--s-surface2)}
+.edu .eduPin .lab{display:block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--s-text2);margin-bottom:3px}
+.edu .eduPin .val{flex:1;min-width:0;overflow-wrap:anywhere}
+.edu .eduPin .svcPin{font-size:17px;font-weight:700;letter-spacing:.1em}
+.edu .eduPin .real{display:none}
+.edu .eduPin.revealed .real{display:inline}
+.edu .eduPin.revealed .mask{display:none}
+.edu .eduEye{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--s-border);background:transparent;cursor:pointer}
+.edu .eduEye:hover{border-color:var(--s-text2)}
+.edu .eduEye .off{display:none}
+.edu .eduPin.revealed .eduEye .on{display:none}
+.edu .eduPin.revealed .eduEye .off{display:block}
+
+.edu .eduMeta{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:14px 0 0}
+.edu .eduMeta div{min-width:0}
+.edu .eduMeta dt{font-size:10.5px;color:var(--s-text2);margin-bottom:2px}
+.edu .eduMeta dd{margin:0;font-size:12.5px;font-weight:600;overflow-wrap:anywhere}
+.edu .eduMeta .full{grid-column:1/-1}
+
+.edu .pinCard .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin-top:14px}
+.edu .pinCard .acts .svcBtn{height:38px;font-size:12px;min-width:0;padding:0 10px}
+.edu .pinCard .acts .svcBtn.pri{grid-column:1/-1;height:42px;font-size:12.5px;letter-spacing:.02em}
+
+/* Empty / error */
+.edu .svcEmpty,.edu .svcErr{padding:34px 16px}
+.edu .eduEmptyIc{width:46px;height:46px;margin:0 auto 12px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--s-border);color:var(--s-text2)}
+
+/* Skeleton */
+.edu .svcSkel{height:16px;border-radius:8px}
+.edu .eduSkelBody{height:78px;border-radius:var(--e-r2);margin:0}
+
+/* Print receipt */
+.eduPrintHead{display:none}
+@media print{
+  body.edu{background:#fff;color:#000}
+  .edu .eduPrintHead{display:block;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid #000}
+  .edu .eduPrintHead b{display:block;font-size:16px}
+  .edu .eduPrintHead span{font-size:11px;color:#444}
+  body.pr.edu .eduTop,body.pr.edu #pendingCard,body.pr.edu #pinsHead,body.pr.edu .svcToast,
+  body.pr.edu .pinCard:not(.printMe),body.pr.edu #buyCard{display:none!important}
+  .edu .eduWrap{max-width:none;padding:0}
+  .edu .eduGrid{display:block}
+  .edu .pinCard{box-shadow:none;border:1px solid #999;background:#fff;break-inside:avoid}
+  .edu .eduPin{background:#fff;border-color:#999}
+  .edu .eduPin .real{display:inline!important}
+  .edu .eduPin .mask,.edu .eduEye{display:none!important}
+  .edu .eduBadge{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .edu .eduMeta dt,.edu .eduPinTop small,.edu .eduPin .lab{color:#444}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .edu *{transition:none!important}
+  .edu .eduSpin{animation:none}
+}
