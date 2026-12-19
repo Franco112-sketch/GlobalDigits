@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="gd-theme.js"></script>
+<meta name="theme-color" content="#000000"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<meta name="robots" content="noindex"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Global Digits"/>
+<title>Boost Social Media — Global Digits</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico"/>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"/>
+<link rel="preconnect" href="https://pzronmbvusjwrcizxwef.supabase.co" crossorigin/>
+
+<noscript></noscript>
+
+<style>
+/* ═════════════════════════════════════════════════════════════
+   Global Digits — Boost Social Media (boosting.html) · light & airy
+   Presentation only — markup hooks, IDs and JS are unchanged.
+   Principles: small type, compact controls, no boxed cards on the form,
+   generous white space, hairlines instead of shadows.
+   ═════════════════════════════════════════════════════════════ */
+
+/* 1. Tokens */
+:root{
+  color-scheme:light;
+  --brand:var(--gd-accent);--brand-dk:var(--gd-accent);--brand-lt:var(--gd-surface-2);--brand-xl:var(--gd-surface-2);
+  --btn:var(--gd-accent);--btn-hover:var(--gd-accent);--on-brand:var(--gd-surface);
+  --ink:var(--gd-text);--ink2:var(--gd-text-2);--ink3:var(--gd-muted);
+  --line:var(--gd-border);--line-strong:var(--gd-border-strong,var(--gd-border));--line-hover:var(--gd-border-strong,var(--gd-border));
+  --bg:var(--gd-bg);--surface:var(--gd-surface);--surface-2:var(--gd-surface-2);
+  --danger:#d92d20;--danger-lt:#fef3f2;--danger-line:hsla(3,70%,50%,.32);--danger-ink:hsl(3,71%,48%);
+  --ok:#067647;--ok-lt:#ecfdf3;--ok-line:hsla(143,70%,50%,.32);
+  --info-lt:var(--gd-surface-2);--info-line:var(--gd-border);--info-ink:var(--gd-text);
+  --glass:rgba(var(--gd-bg-rgb),0.86);
+  --ring:var(--gd-border);
+  --shimmer-a:var(--gd-surface-2);--shimmer-b:var(--gd-surface-2);
+  --r-s:6px;--r-m:9px;--r-l:12px;
+  --font:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --shadow-pop:0 12px 32px -10px rgba(0,0,0,0.24),0 1px 4px rgba(0,0,0,0.06);
+  --toast-bg:var(--gd-bg);--toast-ink:var(--gd-text);
+}
+
+/* 2. Base */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:12px/1.55 var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;background:var(--bg)}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+svg{display:block;flex-shrink:0}
+.ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+
+/* 3. Top bar */
+.topbar{position:sticky;top:0;z-index:30;background:var(--glass);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topbar-in{max-width:920px;margin:0 auto;height:48px;display:flex;align-items:center;gap:4px;padding:0 14px}
+.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);transition:background .15s,color .15s}
+.iconbtn:active{background:var(--surface-2);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:8px;margin-left:4px;font-weight:600;font-size:12.5px;letter-spacing:-.005em;min-width:0}
+.brand img{width:20px;height:20px;border-radius:6px;object-fit:contain}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+@media(hover:hover){
+  .iconbtn:hover{background:var(--surface-2);color:var(--ink)}
+}
+
+/* 4. Layout */
+main{max-width:920px;margin:0 auto;padding:32px 20px calc(56px + env(safe-area-inset-bottom,0px))}
+main>section:not([hidden]){animation:rise .3s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pagehead{margin-bottom:28px}
+.pagehead h1{font-size:16px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.pagehead p{color:var(--ink2);margin-top:4px;font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media(min-width:860px){
+  .grid{grid-template-columns:minmax(0,1fr) 296px;align-items:start;gap:56px}
+  .summary{position:sticky;top:76px}
+}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:18px}
+#detailsCard{background:none;border:0;border-radius:0;padding:0}
+.card-title{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:20px;color:var(--ink3)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset:disabled{opacity:.55;pointer-events:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px;margin-bottom:22px}
+.row2>.field:not(:last-child){margin-bottom:22px}
+@media(min-width:520px){.row2{grid-template-columns:1fr 1fr}.row2>.field{margin-bottom:0!important}}
+
+/* 5. Fields */
+.field{margin-bottom:22px}
+.field:last-child{margin-bottom:0}
+.field>label,.field>.lbl{display:block;font-size:11.5px;font-weight:500;color:var(--ink2);margin-bottom:7px}
+.input{width:100%;height:36px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:var(--surface);color:var(--ink);font-size:12px;transition:border-color .15s,box-shadow .15s}
+.input::placeholder{color:var(--ink3)}
+.input:focus,.input:focus-visible,html[data-gd-theme] .input:focus-visible,html[data-gd-theme] .dd-trigger:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 7%,transparent)}
+.input.invalid{border-color:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 14%,transparent)}
+.hint{font-size:11px;color:var(--ink2);margin-top:7px}
+.hint:empty{display:none}
+.field-err{font-size:11px;color:var(--danger);margin-top:7px}
+@media(hover:hover){.input:hover{border-color:var(--line-hover)}}
+@media(max-width:600px){.input{font-size:16px}}   /* 16px stops iOS zooming into the field */
+
+/* 6. Custom dropdown */
+.dd{position:relative}
+.dd-trigger{width:100%;height:36px;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:var(--surface);text-align:left;transition:border-color .15s,box-shadow .15s}
+.dd-trigger:focus-visible,.dd.is-open .dd-trigger{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 7%,transparent)}
+.dd-trigger:disabled{cursor:not-allowed;background:var(--surface-2)}
+.dd-ico{width:18px;height:18px;display:grid;place-items:center;color:var(--ink2);flex-shrink:0}
+.dd-ico:empty{display:none}
+.dd-ico svg{width:16px;height:16px}
+.dd-val{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500}
+.dd-val.ph{color:var(--ink3);font-weight:400}
+.dd-chev{width:14px;height:14px;color:var(--ink3);transition:transform .18s var(--ease)}
+.dd.is-open .dd-chev{transform:rotate(180deg);color:var(--ink)}
+.dd.is-loading .dd-val{color:transparent;position:relative;border-radius:6px;background:linear-gradient(90deg,var(--shimmer-a) 25%,var(--shimmer-b) 50%,var(--shimmer-a) 75%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;height:12px;max-width:55%}
+.dd.is-error .dd-val{color:var(--danger)}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media(hover:hover){.dd-trigger:hover:not(:disabled){border-color:var(--line-hover)}}
+
+.dd-menu{position:fixed;z-index:1000;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-pop);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(-4px) scale(.985);transform-origin:top center;transition:opacity .14s ease,transform .16s var(--ease);pointer-events:none}
+.dd-menu.up{transform-origin:bottom center;transform:translateY(4px) scale(.985)}
+.dd-menu.open{opacity:1;transform:none;pointer-events:auto}
+.dd-search{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--ink3)}
+.dd-search input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:12px;color:var(--ink)}
+@media(max-width:600px){.dd-search input{font-size:16px}}
+.dd-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px;outline:none;-webkit-overflow-scrolling:touch}
+.dd-opt{display:flex;align-items:center;gap:9px;min-height:32px;padding:6px 9px;border-radius:8px;cursor:pointer;font-size:12px}
+.dd-opt .o-ico{width:18px;display:grid;place-items:center;color:var(--ink3)}
+.dd-opt .o-ico svg{width:16px;height:16px}
+.dd-opt .o-lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-opt .o-meta{font-size:11px;color:var(--ink3);white-space:nowrap}
+.dd-opt .o-chk{width:14px;height:14px;color:var(--ink);visibility:hidden}
+.dd-opt.is-active{background:var(--surface-2)}
+.dd-opt[aria-selected="true"]{color:var(--ink);font-weight:600;background:var(--surface-2)}
+.dd-opt[aria-selected="true"] .o-ico{color:var(--ink)}
+.dd-opt[aria-selected="true"] .o-chk{visibility:visible}
+.dd-opt[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.dd-note{padding:14px 12px;text-align:center;color:var(--ink2);font-size:11.5px}
+
+/* 7. Segmented control + wallet choice */
+.seg{display:flex;gap:2px;padding:2px;background:var(--surface-2);border-radius:10px}
+.seg button{flex:1;height:28px;border-radius:8px;font-size:11.5px;font-weight:500;color:var(--ink2);transition:background .15s,color .15s,box-shadow .15s}
+.seg button[aria-checked="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line),0 1px 3px -1px rgba(0,0,0,0.16)}
+.seg.is-loading{opacity:.6;pointer-events:none;min-height:34px}
+@media(hover:hover){.seg button:hover{color:var(--ink)}}
+
+.wallets{display:grid;grid-template-columns:1fr;gap:8px}
+.wallet{display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 10px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:var(--surface);text-align:left;width:100%;transition:border-color .15s,background .15s}
+.wallet .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-strong);position:relative;flex-shrink:0;transition:border-color .15s}
+.wallet[aria-checked="true"]{border-color:var(--brand);background:var(--surface)}
+.wallet[aria-checked="true"] .dot{border-color:var(--brand)}
+.wallet[aria-checked="true"] .dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--brand)}
+.wallet .w-name{flex:1;min-width:0;font-weight:500;font-size:11.5px;white-space:nowrap}
+.wallet .w-bal{font-size:10.5px;color:var(--ink2);text-align:right;line-height:1.3}
+.wallet .w-bal b{display:block;color:var(--ink);font-size:11.5px;font-weight:600}
+.wallet:disabled{opacity:.55;cursor:not-allowed}
+@media(hover:hover){.wallet:hover:not(:disabled){border-color:var(--line-hover)}}
+
+/* 8. Summary — a quiet receipt, not a card */
+.summary.card{background:var(--surface-2);border:0;border-radius:14px;padding:20px}
+.sum-rows{display:grid;gap:0;font-size:11.5px}
+.sum-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dotted var(--line-strong)}
+.sum-row:first-child{padding-top:0}
+.sum-row dt{color:var(--ink2)}
+.sum-row dd{font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}
+.sum-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;padding:0}
+.sum-total span{color:var(--ink2);font-weight:500;font-size:11.5px}
+.sum-total strong{font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.sum-alt{font-size:11px;color:var(--ink2);text-align:right;margin-top:3px}
+.sum-sep{height:1px;background:var(--line-strong);margin:18px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:var(--r-m);font-weight:600;font-size:12px;transition:background .15s,transform .1s,opacity .15s}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn-primary{background:var(--btn);color:var(--on-brand);width:100%}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed}
+.btn-quiet{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.btn-sm{height:30px;padding:0 11px;font-size:11.5px;border-radius:8px}
+@media(hover:hover){
+  .btn-primary:hover:not(:disabled){opacity:.88}
+  .btn-quiet:hover{border-color:var(--ink)}
+}
+.fine{font-size:11px;color:var(--ink2);margin-top:12px;display:flex;gap:6px;align-items:flex-start}
+.fine .ico{width:13px;height:13px;margin-top:2px;color:var(--ink3)}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--gd-border);border-top-color:var(--gd-border);animation:rot .7s linear infinite}
+
+/* 9. Feedback */
+.alert{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;border-radius:var(--r-m);border:1px solid;font-size:11.5px;line-height:1.45;margin-bottom:20px}
+.alert .ico{width:16px;height:16px;margin-top:1px}
+.alert .a-body{flex:1;min-width:0}
+.alert .a-act{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.alert.err{background:var(--danger-lt);border-color:var(--danger-line);color:var(--danger-ink)}
+.alert.info{background:var(--info-lt);border-color:var(--info-line);color:var(--info-ink)}
+.alert.ok{background:var(--ok-lt);border-color:var(--ok-line);color:var(--ok)}
+.statebox{text-align:center;padding:20px 10px}
+.statebox .ico{width:22px;height:22px;color:var(--ink3);margin:0 auto 8px}
+.statebox h2{font-size:12.5px;font-weight:600}
+.statebox p{color:var(--ink2);margin:4px 0 14px;font-size:11.5px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);max-width:min(92vw,400px);background:var(--toast-bg);color:var(--toast-ink);padding:9px 14px;border-radius:10px;font-size:11.5px;box-shadow:var(--shadow-pop);opacity:0;pointer-events:none;transition:opacity .18s,transform .2s var(--ease);z-index:1200}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#boot{position:fixed;inset:0;z-index:2000;background:var(--bg);display:grid;place-items:center;transition:opacity .25s}
+#boot.hide{opacity:0;pointer-events:none}
+.ring{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid var(--surface-2);border-top-color:var(--ink);animation:rot .9s linear infinite}
+.ring img{width:22px;height:22px;object-fit:contain}
+.boot-msg{margin-top:12px;font-size:11.5px;color:var(--ink2);text-align:center;padding:0 24px}
+.boot-wrap{display:grid;justify-items:center}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* 10. Success view */
+.done{max-width:420px;margin:12px auto 0;text-align:center}
+.done-badge{width:44px;height:44px;border-radius:50%;background:var(--ok-lt);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;animation:pop .4s var(--ease) both}
+.done-badge .ico{width:22px;height:22px;stroke-width:2.2}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.done h2{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.done>p{color:var(--ink2);margin:5px 0 22px;font-size:12px}
+.done .card{text-align:left;background:var(--surface-2);border:0;border-radius:14px;padding:18px 20px}
+.idcopy{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
+.idcopy .ico{width:13px;height:13px}
+.done-actions{display:grid;gap:8px;margin-top:20px}
+@media(min-width:520px){.done-actions{grid-template-columns:1fr 1fr}.done-actions .full{grid-column:1/-1}}
+.done-actions .btn{width:100%}
+
+
+/* 11. Two-step flow + rating */
+main{max-width:520px}
+.topbar-in{max-width:520px}
+.flow{display:block}
+.steps{list-style:none;margin:0 0 26px;padding:0;display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink3)}
+.steps li{display:flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
+.steps li span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;border:1px solid var(--line-strong);color:var(--ink3);background:var(--surface)}
+.steps li+li::before{content:"";width:28px;height:1px;background:var(--line-strong);margin-right:3px}
+.steps li.on{color:var(--ink)}
+.steps li.on span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps li.past{color:var(--ink2)}
+.steps li.past span{background:var(--surface-2);color:var(--ink)}
+.next{margin-top:28px}
+.pay-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.pay-head .card-title{margin:0}
+.linkbtn{font-size:11.5px;font-weight:500;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.linkbtn:hover{color:var(--ink)}
+.sum-row dd.clip{max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.summary.card{padding:22px}
+.rate{margin-top:16px;text-align:center;border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;background:var(--surface)}
+.rate h3{font-size:12.5px;font-weight:600}
+.rate-sub{font-size:11.5px;color:var(--ink2);margin:4px 0 12px}
+.stars{display:flex;justify-content:center;gap:4px}
+.stars button{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--ink3);transition:color .12s,transform .12s,background .12s}
+.stars button .ico{width:21px;height:21px;stroke-width:1.5}
+.stars button.on{color:var(--ink)}
+.stars button.on .ico{fill:currentColor}
+.stars button:active:not(:disabled){transform:scale(.9)}
+.stars button:disabled{cursor:default}
+@media(hover:hover){.stars button:hover:not(:disabled){background:var(--surface-2)}}
+.rate-more{margin-top:14px;display:grid;gap:10px;text-align:left}
+.rate-more .input{height:auto;min-height:72px;padding:9px 12px;resize:vertical;line-height:1.5}
+.rate.is-done{background:var(--surface-2);border-color:transparent}
+.rate.is-done .rate-sub{margin-bottom:10px;color:var(--ink)}
+@media(max-width:600px){.rate-more .input{font-size:16px}}
+
+@media(max-width:600px){
+  main{padding:24px 18px calc(48px + env(safe-area-inset-bottom,0px))}
+  .pagehead{margin-bottom:24px}
+  .summary.card{padding:18px}
+}
+
+/* 12. Premium selection UI, descriptions, confirmation sheet (monochrome: black / white / charcoal) */
+.plat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media(max-width:420px){.pcard{padding:10px 2px 8px;font-size:10px;gap:6px}.pcard .pc-ico{width:30px;height:30px}.pcard .pc-ico svg{width:16px;height:16px}}
+.pcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px 10px;border:1px solid var(--line-strong);border-radius:var(--r-l);background:var(--surface);font-size:11px;font-weight:500;color:var(--ink2);transition:border-color .16s,background .16s,color .16s,transform .12s,box-shadow .16s}
+.pcard .pc-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);color:var(--ink);transition:background .16s,color .16s}
+.pcard .pc-ico svg{width:18px;height:18px}
+.pcard:active{transform:scale(.97)}
+.pcard[aria-checked="true"]{border-color:var(--ink);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--ink)}
+.pcard[aria-checked="true"] .pc-ico{background:var(--ink);color:var(--bg)}
+.pcard[aria-checked="true"]::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:480px){.type-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tcard{display:flex;align-items:center;gap:9px;min-height:46px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:var(--r-l);background:var(--surface);text-align:left;transition:border-color .16s,background .16s,transform .12s,box-shadow .16s}
+.tcard .tc-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);color:var(--ink);flex-shrink:0;transition:background .16s,color .16s}
+.tcard .tc-ico svg{width:15px;height:15px}
+.tcard .tc-body{display:grid;min-width:0;line-height:1.3}
+.tcard b{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard small{font-size:10.5px;color:var(--ink3)}
+.tcard small:empty{display:none}
+.tcard:active{transform:scale(.97)}
+.tcard[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tcard[aria-checked="true"] .tc-ico{background:var(--ink);color:var(--bg)}
+@media(hover:hover){.pcard:hover,.tcard:hover{border-color:var(--ink)}}
+.plat-grid.is-loading,.type-grid.is-loading{pointer-events:none}
+.tnone{grid-column:1/-1;padding:14px;border:1px dashed var(--line-strong);border-radius:var(--r-m);color:var(--ink2);font-size:11.5px;text-align:center}
+.sk{height:46px;border-radius:var(--r-l);background:linear-gradient(90deg,var(--shimmer-a) 25%,var(--surface) 50%,var(--shimmer-a) 75%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.seg button{height:auto;min-height:36px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.25}
+.seg button small{font-size:10px;font-weight:500;color:var(--ink3)}
+.seg button[aria-checked="true"] small{color:var(--ink2)}
+.desc{display:flex;gap:10px;margin-top:10px;padding:11px 12px;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:var(--r-m);background:var(--surface-2);animation:rise .25s var(--ease) both}
+.desc[hidden]{display:none}
+.desc-ico .ico{width:15px;height:15px;margin-top:1px;color:var(--ink2)}
+.desc-body{min-width:0}
+.desc-body b{display:block;font-size:11.5px;font-weight:600;margin-bottom:3px}
+.desc-body p{font-size:11.5px;line-height:1.55;color:var(--ink2);overflow-wrap:anywhere}
+.svc-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:10px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--line);overflow:hidden}
+.svc-info>div{background:var(--surface);padding:8px 10px;min-width:0}
+.svc-info dt{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.svc-info dd{margin-top:2px;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum-row dd.clip2{max-width:62%;overflow-wrap:anywhere;word-break:break-all}
+.input.invalid{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.modal{position:fixed;inset:0;z-index:1500;display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.modal-back{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .2s}
+.sheet{position:relative;width:100%;max-width:440px;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(24px);opacity:0;transition:transform .24s var(--ease),opacity .2s}
+.modal.open .modal-back{opacity:1}
+.modal.open .sheet{transform:none;opacity:1}
+.sheet-grab{width:34px;height:4px;border-radius:4px;background:var(--line-strong);margin:0 auto 14px}
+.sheet h2{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.sheet-sub{font-size:11.5px;color:var(--ink2);margin:4px 0 14px}
+.sheet .sum-total{margin-top:14px}
+.sheet .sum-alt{margin-bottom:0}
+.cf-actions{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:18px}
+.cf-actions .btn{width:100%;height:40px}
+.cf-actions .btn:disabled{opacity:.5;cursor:not-allowed}
+@media(min-width:520px){.modal{align-items:center}.sheet{border-radius:18px;padding-bottom:20px}.sheet-grab{display:none}}
+body.modal-open{overflow:hidden}
+.toast.ok{background:var(--ink);color:var(--bg)}
+.toast.err{border:1px solid var(--danger-line)}
+.btn:focus-visible,.pcard:focus-visible,.tcard:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"/>
+<link rel="stylesheet" href="gd-ui.css"/>
+</head>
+<body>
+
+<!-- Page loader (single loading animation, same ring + logo style as the main app) -->
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-wrap">
+    <div class="ring"><img src="logo.png" alt="" onerror="this.style.display='none'"/></div>
+    <p class="boot-msg" id="bootMsg">Loading…</p>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="iconbtn" href="index.html" aria-label="Back to dashboard"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div class="brand"><img src="logo.png" alt="" onerror="this.style.display='none'"/><span>Boosting</span></div>
+    <div class="spacer"></div>
+    <a class="iconbtn" href="view-order.html?type=boosting" aria-label="Boosting order history"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Order form -->
+  <section id="viewForm" hidden>
+    <div class="pagehead">
+      <h1>Boost social media</h1>
+      <p id="pageSub">Pick a service and add your link.</p>
+    </div>
+
+    <ol class="steps" id="steps" aria-label="Progress">
+      <li id="st1" class="on" aria-current="step"><span>1</span>Details</li>
+      <li id="st2"><span>2</span>Review &amp; pay</li>
+    </ol>
+
+    <div id="alertBox" role="alert" aria-live="assertive" hidden></div>
+
+    <form id="orderForm" class="flow" novalidate autocomplete="off">
+      <div class="card" id="detailsCard">
+        <h2 class="card-title">Order details</h2>
+
+        <div id="stateBox" hidden></div>
+
+        <fieldset id="formFields">
+          <div class="field">
+            <span class="lbl" id="lblPlatform">Platform</span>
+            <div class="plat-grid is-loading" id="platGrid" role="radiogroup" aria-labelledby="lblPlatform"></div>
+          </div>
+
+          <div class="field">
+            <span class="lbl" id="lblType">Service</span>
+            <div class="type-grid is-loading" id="typeGrid" role="radiogroup" aria-labelledby="lblType"></div>
+          </div>
+
+          <div class="field">
+            <span class="lbl" id="lblQuality">Package</span>
+            <div class="seg is-loading" id="segQuality" role="radiogroup" aria-labelledby="lblQuality"></div>
+            <div class="desc" id="refillDesc" hidden></div>
+            <dl class="svc-info" id="svcInfo" hidden></dl>
+          </div>
+
+          <div class="field">
+            <label for="target">Profile link or username</label>
+            <input class="input" id="target" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://instagram.com/yourprofile" aria-describedby="errTarget"/>
+            <p class="field-err" id="errTarget" hidden></p>
+          </div>
+
+          <div class="field">
+            <span class="lbl" id="lblQty">Quantity</span>
+            <div id="ddQty"></div>
+          </div>
+        </fieldset>
+        <button class="btn btn-primary next" id="nextBtn" type="button" disabled>Continue</button>
+      </div>
+
+      <aside class="card summary" id="stepPay" aria-label="Order summary" hidden>
+        <div class="pay-head"><h2 class="card-title">Review &amp; pay</h2><button type="button" class="linkbtn" id="editBtn">Edit details</button></div>
+        <dl class="sum-rows">
+          <div class="sum-row"><dt>Service</dt><dd id="sumService">—</dd></div>
+          <div class="sum-row"><dt>Quality</dt><dd id="sumQuality">—</dd></div>
+          <div class="sum-row"><dt>Quantity</dt><dd class="num" id="sumQty">—</dd></div>
+          <div class="sum-row"><dt>Link</dt><dd class="clip" id="sumTarget">—</dd></div>
+          <div class="sum-row"><dt>Rate</dt><dd class="num" id="sumRate">—</dd></div>
+        </dl>
+        <div class="sum-total">
+          <span>Estimated cost</span>
+          <strong class="num" id="sumTotal">₦ —</strong>
+        </div>
+        <p class="sum-alt num" id="sumAlt" hidden></p>
+
+        <div class="sum-sep"></div>
+
+        <div class="field">
+          <span class="lbl" id="lblPay">Pay with</span>
+          <div class="wallets" id="wallets" role="radiogroup" aria-labelledby="lblPay">
+            <button type="button" class="wallet" role="radio" aria-checked="true" data-w="ngn">
+              <span class="dot"></span><span class="w-name">NGN wallet</span>
+              <span class="w-bal"><b class="num" id="walNgn">···</b></span>
+            </button>
+            <button type="button" class="wallet" role="radio" aria-checked="false" data-w="usd">
+              <span class="dot"></span><span class="w-name">USD wallet</span>
+              <span class="w-bal"><b class="num" id="walUsd">···</b><span id="walUsdNote"></span></span>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="submitBtn" type="submit" disabled>Review order</button>
+        <p class="fine"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>You will confirm the full order before any payment is taken. Delivery times vary by platform and order size; track progress in your boosting order history.</span></p>
+      </aside>
+    </form>
+  </section>
+
+  <!-- Success view -->
+  <section id="viewDone" hidden>
+    <div class="done">
+      <div class="done-badge"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h2>Order placed</h2>
+      <p>Your boost order has been received. Track its progress in your boosting order history.</p>
+      <div class="card">
+        <dl class="sum-rows" id="doneRows"></dl>
+      </div>
+      <div class="desc" id="doneDesc" hidden></div>
+      <section class="rate" id="rateBox" aria-labelledby="rateTitle">
+        <h3 id="rateTitle">Rate this service</h3>
+        <p class="rate-sub" id="rateSub">How was your experience? Your feedback helps us improve.</p>
+        <div class="stars" id="stars" role="radiogroup" aria-labelledby="rateTitle">
+          <button type="button" role="radio" aria-checked="false" aria-label="1 star" data-s="1"><svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.6 22 9.6 17 14.5 18.2 21.5 12 18.2 5.8 21.5 7 14.5 2 9.6 8.9 8.6"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" aria-label="2 stars" data-s="2"><svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.6 22 9.6 17 14.5 18.2 21.5 12 18.2 5.8 21.5 7 14.5 2 9.6 8.9 8.6"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" aria-label="3 stars" data-s="3"><svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.6 22 9.6 17 14.5 18.2 21.5 12 18.2 5.8 21.5 7 14.5 2 9.6 8.9 8.6"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" aria-label="4 stars" data-s="4"><svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.6 22 9.6 17 14.5 18.2 21.5 12 18.2 5.8 21.5 7 14.5 2 9.6 8.9 8.6"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" aria-label="5 stars" data-s="5"><svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.6 22 9.6 17 14.5 18.2 21.5 12 18.2 5.8 21.5 7 14.5 2 9.6 8.9 8.6"/></svg></button>
+        </div>
+        <div class="rate-more" id="rateMore" hidden>
+          <textarea class="input" id="rateBody" rows="3" maxlength="500" placeholder="Add a comment (optional)" aria-label="Comment (optional)"></textarea>
+          <button class="btn btn-primary" id="rateSend" type="button">Submit rating</button>
+        </div>
+      </section>
+
+      <div class="done-actions">
+        <a class="btn btn-primary full" href="view-order.html?type=boosting">View boosting orders</a>
+        <button class="btn btn-quiet" type="button" id="againBtn">New order</button>
+        <a class="btn btn-quiet" href="index.html">Back to dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fatal state (auth / profile / script failure) -->
+  <section id="viewFatal" hidden>
+    <div class="card statebox" style="max-width:440px;margin:30px auto">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <h2 id="fatalTitle">Something went wrong</h2>
+      <p id="fatalMsg"></p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" style="width:auto" type="button" id="fatalRetry">Try again</button>
+        <a class="btn btn-quiet btn-sm" href="index.html">Back to dashboard</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-back" id="cfBack"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <h2 id="cfTitle">Confirm your order</h2>
+    <p class="sheet-sub">Check everything below. Your wallet is charged when you confirm.</p>
+    <dl class="sum-rows" id="cfRows"></dl>
+    <div class="desc" id="cfDesc"></div>
+    <div class="sum-total"><span>Total</span><strong class="num" id="cfTotal">—</strong></div>
+    <p class="sum-alt num" id="cfAlt" hidden></p>
+    <div class="cf-actions">
+      <button type="button" class="btn btn-quiet" id="cfCancel">Go back</button>
+      <button type="button" class="btn btn-primary" id="cfConfirm">Confirm &amp; pay</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+
+/* ══ CONFIG ══
+   Same Supabase project, public anon key and Edge Function proxy that index.html uses.
+   (The anon key is public by design; no provider credential lives in this file —
+   the SMM provider key stays inside the smm-proxy Edge Function.)
+   A default createClient() uses the same localStorage session key as index.html,
+   so the logged-in session is shared automatically. */
+var SUPA_URL='https://pzronmbvusjwrcizxwef.supabase.co';
+var SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6cm9ubWJ2dXNqd3JjaXp4d2VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwNTE0MjUsImV4cCI6MjA5NDYyNzQyNX0.v6bz5YeLWKzRN4g09QYTY0x-ur5KGfeXupglKfTVKwA';
+var SMM_PROXY_URL=SUPA_URL+'/functions/v1/smm-proxy';
+
+/* Option lists with no backend source in the existing page (kept exactly as the old page / Pet use them) */
+/* Platform registry. "core" platforms were always offered; the others are shown only when the provider
+   catalog confirms matching services (see loadCatalogIndex). `user` turns a bare @username into a profile link. */
+var PLATFORM_DEFS=[
+  {name:'Instagram',core:1,re:/\b(instagram|insta|ig)\b/,hosts:['instagram.com'],ph:'https://instagram.com/yourprofile',user:'https://instagram.com/{u}'},
+  {name:'TikTok',core:1,re:/\btik\s?tok\b/,hosts:['tiktok.com'],ph:'https://tiktok.com/@yourprofile',user:'https://tiktok.com/@{u}'},
+  {name:'Facebook',core:1,re:/\b(facebook|fb)\b/,hosts:['facebook.com','fb.com','fb.watch','fb.me'],ph:'https://facebook.com/yourpage',user:'https://facebook.com/{u}'},
+  {name:'YouTube',core:1,re:/\b(you\s?tube|yt)\b/,hosts:['youtube.com','youtu.be'],ph:'https://youtube.com/@yourchannel',user:'https://youtube.com/@{u}'},
+  {name:'Twitter',label:'X (Twitter)',core:1,re:/\b(twitter|tweets?|x)\b/,hosts:['twitter.com','x.com'],ph:'https://x.com/yourprofile',user:'https://x.com/{u}'},
+  {name:'Telegram',re:/\b(telegram|tg)\b/,hosts:['t.me','telegram.me','telegram.org'],ph:'https://t.me/yourchannel',user:'https://t.me/{u}'},
+  {name:'Threads',re:/\bthreads\b/,hosts:['threads.net','threads.com'],ph:'https://threads.net/@yourprofile',user:'https://threads.net/@{u}'},
+  {name:'Snapchat',re:/\bsnap(chat)?\b/,hosts:['snapchat.com'],ph:'https://snapchat.com/add/yourname',user:'https://snapchat.com/add/{u}'},
+  {name:'LinkedIn',re:/\blinked\s?in\b/,hosts:['linkedin.com','lnkd.in'],ph:'https://linkedin.com/in/yourprofile'},
+  {name:'Spotify',re:/\bspotify\b/,hosts:['spotify.com','spotify.link'],ph:'https://open.spotify.com/artist/\u2026'},
+  {name:'Twitch',re:/\btwitch\b/,hosts:['twitch.tv'],ph:'https://twitch.tv/yourchannel',user:'https://twitch.tv/{u}'},
+  {name:'Pinterest',re:/\bpinterest\b/,hosts:['pinterest.com','pin.it'],ph:'https://pinterest.com/yourprofile',user:'https://pinterest.com/{u}'},
+  {name:'Discord',re:/\bdiscord\b/,hosts:['discord.gg','discord.com','discordapp.com'],ph:'https://discord.gg/yourinvite'},
+  {name:'Reddit',re:/\breddit\b/,hosts:['reddit.com','redd.it'],ph:'https://reddit.com/user/yourname',user:'https://reddit.com/user/{u}'},
+  {name:'SoundCloud',re:/\bsound\s?cloud\b/,hosts:['soundcloud.com'],ph:'https://soundcloud.com/yourprofile',user:'https://soundcloud.com/{u}'},
+  {name:'WhatsApp',re:/\bwhats\s?app\b/,hosts:['whatsapp.com','wa.me'],ph:'https://whatsapp.com/channel/\u2026'}
+];
+var PLATFORMS=PLATFORM_DEFS.map(function(d){return d.name;});
+var DEF_BY={};PLATFORM_DEFS.forEach(function(d){DEF_BY[d.name]=d;});
+function plabel(n){return (DEF_BY[n]&&DEF_BY[n].label)||n;}
+function isCore(n){return !!(DEF_BY[n]&&DEF_BY[n].core);}
+var QUANTITIES=[100,250,500,1000,2500,5000,10000];
+var TYPE_ORDER=['Followers','Subscribers','Members','Likes','Views','Plays','Comments','Shares','Saves'];
+/* How boost types are recognised in provider service names (whole words, so "dislikes" / "reviews" never match). */
+var TYPE_DEFS={
+  Followers:/\b(followers?|follows?)\b/,Subscribers:/\bsubscribers?\b/,Members:/\bmembers?\b/,
+  Likes:/\b(likes?|hearts?)\b/,Views:/\bviews?\b/,Plays:/\b(plays?|streams?|listeners?)\b/,
+  Comments:/\bcomments?\b/,Shares:/\b(shares?|reposts?|retweets?)\b/,Saves:/\b(saves?|bookmarks?)\b/
+};
+var USERNAME_TYPES=['Followers','Subscribers','Members'];
+function typeRe(t){
+  if(TYPE_DEFS[t])return TYPE_DEFS[t];
+  var st=String(t||'').toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().replace(/s$/,'');
+  if(!st)return null;
+  return new RegExp('\\b'+st.replace(/\s+/g,'\\s+')+'s?\\b');
+}
+var REFILL_LABEL={no_refill:'No refill',refill:'With refill'};
+var REFILL_DESC={
+  refill:{title:'Refill boosting',text:'Refill orders may take between 1\u201360 days to complete. Refill protection is included according to the selected service\u2019s refill terms. Delivery time may vary depending on the platform and order size.'},
+  no_refill:{title:'No refill boosting',text:'Orders may take approximately 1\u201348 hours to complete. Please note that follower or engagement counts may drop after delivery, and dropped numbers are not eligible for refill or replacement.'}
+};
+/* ══ STATE ══ */
+/* ══ STATE ══ */
+var sb=null;
+var S={
+  user:null,bal:{ngn:null,usd:null},
+  rows:[],price:{},pricesState:'loading',usdRate:0,idx:null,
+  platform:'Instagram',type:null,refill:null,qty:500,wallet:'ngn',
+  submitting:false,channels:[],booted:false,lastOrder:null,step:1
+};
+
+/* ══ HELPERS ══ */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function ngn(n){return '\u20a6'+Number(n).toLocaleString();}
+function usd(n){return '$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+function ngnToUsd(v){return S.usdRate?v/S.usdRate:null;}
+function humanize(s){return String(s||'').replace(/_/g,' ').replace(/^./,function(c){return c.toUpperCase();});}
+function svg(inner,extra){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"'+(extra||'')+'>'+inner+'</svg>';}
+var toastTimer=null;
+function toast(msg,kind){
+  var el=$('toast');el.textContent=msg;el.className='toast show'+(kind?' '+kind:'');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},kind==='err'?5200:3400);
+}
+function showAlert(kind,msg,actions){
+  var box=$('alertBox');
+  var icon=kind==='ok'||kind==='info'?'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>':'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>';
+  box.innerHTML='<div class="alert '+kind+'">'+svg(icon)+'<div class="a-body"><div>'+esc(msg)+'</div>'+(actions||'')+'</div></div>';
+  box.hidden=false;
+}
+function clearAlert(){var b=$('alertBox');b.hidden=true;b.innerHTML='';}
+function setBoot(msg){var m=$('bootMsg');if(m&&msg)m.textContent=msg;}
+function hideBoot(){var b=$('boot');b.classList.add('hide');setTimeout(function(){b.hidden=true;},300);}
+function showView(name){
+  ['viewForm','viewDone','viewFatal'].forEach(function(id){$(id).hidden=(id!==name);});
+  window.scrollTo(0,0);
+}
+function fatal(title,msg,retry){
+  $('fatalTitle').textContent=title;$('fatalMsg').textContent=msg;
+  $('fatalRetry').hidden=!retry;
+  showView('viewFatal');hideBoot();
+}
+
+/* ══ ICONS ══ */
+var PLAT_ICON={
+  Instagram:svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>'),
+  TikTok:svg('<path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.5"/>'),
+  Facebook:svg('<path d="M15 3h-2.5A3.5 3.5 0 009 6.5V9H6.5v3.5H9V21h3.5v-8.5h2.6L15.5 9h-3V6.8c0-.5.3-.8.8-.8H15z"/>'),
+  YouTube:svg('<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>'),
+  Twitter:svg('<path d="M4 4l16 16M20 4L4 20"/>')
+};
+var TYPE_ICON={
+  Followers:svg('<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>'),
+  Likes:svg('<path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 000-7.6z"/>'),
+  Views:svg('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'),
+  Comments:svg('<path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>'),
+  Shares:svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/>')
+};
+var _more={
+  Telegram:svg('<path d="M21 4L3 11l6 2.2L11 20l3.2-4.6L19 19z"/><path d="M9 13.2L21 4"/>'),
+  Threads:svg('<path d="M16.5 8.5C16 6.5 14.3 5.5 12.3 5.5 9.3 5.5 7.5 7.8 7.5 12s1.8 6.5 4.8 6.5c2.4 0 4.2-1.3 4.2-3.2 0-2-1.8-2.9-4.3-2.7-1.7.1-2.5.9-2.5 1.8s.8 1.6 2 1.6c1.9 0 2.9-1.5 2.9-4.2"/>'),
+  Snapchat:svg('<path d="M12 3.5c-2.6 0-4.2 1.9-4.2 4.5v2.2c-.6.2-1.8.4-2.3.6.5.9 1.3 1 1.8 1.1-.4 1.6-1.6 2.5-2.8 2.9.9.7 2 .7 3 .9.2.6.6 1 1.4 1 1 0 1.9.9 3.1.9s2.1-.9 3.1-.9c.8 0 1.2-.4 1.4-1 1-.2 2.1-.2 3-.9-1.2-.4-2.4-1.3-2.8-2.9.5-.1 1.3-.2 1.8-1.1-.5-.2-1.7-.4-2.3-.6V8c0-2.6-1.6-4.5-4.2-4.5z"/>'),
+  LinkedIn:svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.01M12 16v-5.5M12 12.8c0-1.4 1-2.4 2.4-2.4s2.1 1 2.1 2.4V16"/>'),
+  Spotify:svg('<circle cx="12" cy="12" r="9"/><path d="M7 9.5c3.5-1 7-.7 10 1M7.5 12.5c2.8-.8 5.5-.5 8 .9M8 15.3c2.3-.6 4.3-.4 6.3.7"/>'),
+  Twitch:svg('<path d="M5 3h15v10l-4 4h-4l-3 3v-3H5z"/><path d="M15 8v3M11 8v3"/>'),
+  Pinterest:svg('<circle cx="12" cy="12" r="9"/><path d="M11 16.5l1.6-6.4M9.6 13.3c-.5-2.2.8-4 2.8-4 1.6 0 2.4 1 2.4 2.1 0 1.8-1 3.1-2.3 3.1-.7 0-1.2-.5-1-1.2"/>'),
+  Discord:svg('<path d="M7 7c1.6-.8 3.3-1.2 5-1.2s3.4.4 5 1.2c1.4 2.3 2.1 4.7 2.2 8-1.3 1-2.6 1.5-4 1.9l-.8-1.4c.4-.1.9-.3 1.3-.6-2.5 1-5.7 1-8.2 0 .4.3.9.5 1.3.6L7.9 16.9c-1.4-.4-2.7-.9-4-1.9C4 11.7 4.7 9.3 7 7z"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/>'),
+  Reddit:svg('<circle cx="12" cy="13.5" r="6.5"/><circle cx="9.5" cy="13" r=".8" fill="currentColor"/><circle cx="14.5" cy="13" r=".8" fill="currentColor"/><path d="M9.5 16c1.5 1 3.5 1 5 0M12 7l1-3.5 3 .7"/><circle cx="17.5" cy="5" r="1.2"/>'),
+  SoundCloud:svg('<path d="M8 17h9.5a3.5 3.5 0 000-7c-.4 0-.8.1-1.2.2A5 5 0 008 11.5z"/><path d="M5 17v-4M3 17v-2.5"/>'),
+  WhatsApp:svg('<path d="M3.5 20.5l1.3-4.5A8.5 8.5 0 1112 20.5a8.5 8.5 0 01-4-1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>')
+};
+Object.keys(_more).forEach(function(k){PLAT_ICON[k]=_more[k];});
+TYPE_ICON.Subscribers=svg('<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>');
+TYPE_ICON.Members=svg('<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>');
+TYPE_ICON.Plays=svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>');
+TYPE_ICON.Saves=svg('<path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>');
+var TYPE_ICON_FALLBACK=svg('<path d="M13 2L3 14h7l-1 8 10-12h-7z"/>');
+var CHEV='<svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+var CHECK='<svg class="o-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+var SEARCH_ICON=svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',' style="width:16px;height:16px"');
+
+/* ══════════════════════════════════════════════════════════
+   CUSTOM DROPDOWN
+   Trigger button + floating listbox appended to <body> (position:fixed),
+   so no parent container can clip it. Opens upward if there is no room below.
+   Closes on select, outside press, Escape, Tab, or when the trigger leaves the screen.
+   Keyboard: Arrow keys, Home/End, Enter/Space, type-ahead. Search appears for long lists.
+   ══════════════════════════════════════════════════════════ */
+var ddSeq=0,openDD=null;
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function Dropdown(host,cfg){
+  var self=this;
+  this.host=host;this.cfg=cfg||{};
+  this.id='dd'+(++ddSeq);
+  this.options=[];this.visible=[];this.value=null;
+  this.state='loading';this.stateMsg='';
+  this.isOpen=false;this.active=-1;this.q='';this.typeBuf='';this.typeTimer=null;
+
+  host.classList.add('dd');
+  host.innerHTML='<button type="button" class="dd-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="'+this.id+'-list">'+
+    '<span class="dd-ico" aria-hidden="true"></span><span class="dd-val" id="'+this.id+'-val"></span>'+CHEV+'</button>';
+  this.btn=host.firstChild;
+  this.icoEl=this.btn.querySelector('.dd-ico');
+  this.valEl=this.btn.querySelector('.dd-val');
+  if(this.cfg.labelId)this.btn.setAttribute('aria-labelledby',this.cfg.labelId+' '+this.id+'-val');
+
+  var m=document.createElement('div');
+  m.className='dd-menu';m.hidden=true;
+  m.innerHTML='<div class="dd-search" hidden>'+SEARCH_ICON+'<input type="text" aria-label="Search options" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search"/></div>'+
+    '<div class="dd-list" id="'+this.id+'-list" role="listbox" tabindex="-1"'+(this.cfg.labelId?' aria-labelledby="'+this.cfg.labelId+'"':'')+'></div>';
+  document.body.appendChild(m);
+  this.menu=m;
+  this.searchWrap=m.querySelector('.dd-search');
+  this.search=m.querySelector('input');
+  this.list=m.querySelector('.dd-list');
+
+  this.btn.addEventListener('click',function(){self.isOpen?self.close(true):self.open();});
+  this.btn.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter'||e.key===' '){e.preventDefault();if(!self.isOpen)self.open();}
+  });
+  m.addEventListener('keydown',function(e){self.onKey(e);});
+  this.search.addEventListener('input',function(){self.q=self.search.value.trim().toLowerCase();self.filter();});
+  // keep focus where it is while pressing options (prevents blur flicker on touch + mouse)
+  this.list.addEventListener('mousedown',function(e){e.preventDefault();});
+  this.list.addEventListener('click',function(e){
+    var o=e.target.closest('.dd-opt');if(!o)return;
+    self.choose(+o.getAttribute('data-i'));
+  });
+  this.list.addEventListener('mousemove',function(e){
+    var o=e.target.closest('.dd-opt');if(!o)return;
+    var i=+o.getAttribute('data-i');if(i!==self.active)self.setActive(i,false);
+  });
+  this.paint();
+}
+Dropdown.prototype.setState=function(state,msg){
+  this.state=state;this.stateMsg=msg||'';
+  if(state!=='ready'&&this.isOpen)this.close(false);
+  this.paint();
+};
+Dropdown.prototype.setOptions=function(opts){
+  this.options=opts||[];
+  if(this.value!==null&&!this.options.some(function(o){return String(o.value)===String(this.value);},this))this.value=null;
+  if(this.isOpen){this.filter();}
+  this.paint();
+};
+Dropdown.prototype.setValue=function(v){this.value=(v===undefined||v===null)?null:v;this.paint();};
+Dropdown.prototype.current=function(){
+  var v=this.value;
+  for(var i=0;i<this.options.length;i++)if(String(this.options[i].value)===String(v))return this.options[i];
+  return null;
+};
+Dropdown.prototype.paint=function(){
+  var cur=this.current(),h=this.host;
+  h.classList.toggle('is-loading',this.state==='loading');
+  h.classList.toggle('is-error',this.state==='error');
+  var disabled=this.state!=='ready'||!this.options.length;
+  this.btn.disabled=disabled;
+  if(this.state==='loading'){this.valEl.textContent='Loading';this.valEl.classList.remove('ph');this.icoEl.innerHTML='';return;}
+  if(this.state==='error'){this.valEl.textContent=this.stateMsg||'Could not load options';this.valEl.classList.remove('ph');this.icoEl.innerHTML='';return;}
+  if(!this.options.length){this.valEl.textContent=this.stateMsg||'No options available';this.valEl.classList.add('ph');this.icoEl.innerHTML='';return;}
+  if(cur){this.valEl.textContent=cur.label;this.valEl.classList.remove('ph');this.icoEl.innerHTML=cur.icon||'';}
+  else{this.valEl.textContent=this.cfg.placeholder||'Select';this.valEl.classList.add('ph');this.icoEl.innerHTML='';}
+};
+Dropdown.prototype.renderList=function(){
+  var self=this,v=this.value;
+  if(!this.visible.length){this.list.innerHTML='<div class="dd-note">No matches</div>';return;}
+  this.list.innerHTML=this.visible.map(function(o,i){
+    var sel=String(o.value)===String(v);
+    return '<div class="dd-opt'+(i===self.active?' is-active':'')+'" role="option" id="'+self.id+'-o'+i+'" data-i="'+i+'" aria-selected="'+sel+'"'+(o.disabled?' aria-disabled="true"':'')+'>'+
+      (o.icon?'<span class="o-ico">'+o.icon+'</span>':'')+
+      '<span class="o-lbl">'+esc(o.label)+'</span>'+(o.meta?'<span class="o-meta">'+esc(o.meta)+'</span>':'')+CHECK+'</div>';
+  }).join('');
+};
+Dropdown.prototype.filter=function(){
+  var q=this.q;
+  this.visible=q?this.options.filter(function(o){return (o.label+' '+(o.keywords||'')).toLowerCase().indexOf(q)>-1;}):this.options.slice();
+  var idx=-1;
+  for(var i=0;i<this.visible.length;i++)if(String(this.visible[i].value)===String(this.value)&&!this.visible[i].disabled){idx=i;break;}
+  if(idx<0)idx=this.nextEnabled(-1,1);
+  this.active=idx;
+  this.renderList();
+  this.syncActive(true);
+};
+Dropdown.prototype.nextEnabled=function(from,dir){
+  var n=this.visible.length;if(!n)return -1;
+  var i=from;
+  for(var c=0;c<n;c++){i+=dir;if(i<0||i>=n)return from>=0&&from<n?from:-1;if(!this.visible[i].disabled)return i;}
+  return -1;
+};
+Dropdown.prototype.setActive=function(i,scroll){
+  var old=this.list.querySelector('.is-active');if(old)old.classList.remove('is-active');
+  this.active=i;
+  var el=this.list.querySelector('[data-i="'+i+'"]');
+  if(el){el.classList.add('is-active');if(scroll!==false)el.scrollIntoView({block:'nearest'});}
+  this.syncActive(false);
+};
+Dropdown.prototype.syncActive=function(scroll){
+  var focusEl=this.searchWrap.hidden?this.list:this.search;
+  if(this.active>=0)focusEl.setAttribute('aria-activedescendant',this.id+'-o'+this.active);else focusEl.removeAttribute('aria-activedescendant');
+  if(scroll&&this.active>=0){var el=this.list.querySelector('[data-i="'+this.active+'"]');if(el)el.scrollIntoView({block:'nearest'});}
+};
+Dropdown.prototype.position=function(){
+  var r=this.btn.getBoundingClientRect(),vh=window.innerHeight,vw=window.innerWidth;
+  if(r.bottom<0||r.top>vh){this.close(false);return;}
+  var m=this.menu;
+  var w=Math.min(Math.max(r.width,220),vw-16);
+  var left=Math.min(Math.max(8,r.left),vw-w-8);
+  m.style.width=w+'px';m.style.left=left+'px';
+  m.style.maxHeight='';
+  var natural=Math.min(m.scrollHeight,300);
+  var below=vh-r.bottom-12,above=r.top-12;
+  var up=below<Math.min(natural,200)&&above>below;
+  var avail=Math.max(120,Math.min(300,up?above:below));
+  m.style.maxHeight=avail+'px';
+  m.classList.toggle('up',up);
+  if(up){m.style.top='';m.style.bottom=(vh-r.top+6)+'px';}
+  else{m.style.bottom='';m.style.top=(r.bottom+6)+'px';}
+};
+Dropdown.prototype.open=function(){
+  if(this.isOpen||this.btn.disabled)return;
+  if(openDD&&openDD!==this)openDD.close(false);
+  openDD=this;this.isOpen=true;
+  var m=this.menu;
+  clearTimeout(this.hideTimer);
+  this.q='';this.search.value='';
+  this.searchWrap.hidden=!(this.cfg.searchable||this.options.length>8);
+  m.hidden=false;
+  this.filter();
+  this.position();
+  this.host.classList.add('is-open');
+  this.btn.setAttribute('aria-expanded','true');
+  var self=this;
+  requestAnimationFrame(function(){
+    m.classList.add('open');
+    (self.searchWrap.hidden?self.list:self.search).focus({preventScroll:true});
+  });
+};
+Dropdown.prototype.close=function(refocus){
+  if(!this.isOpen)return;
+  var self=this;
+  this.isOpen=false;if(openDD===this)openDD=null;
+  this.menu.classList.remove('open');
+  this.host.classList.remove('is-open');
+  this.btn.setAttribute('aria-expanded','false');
+  clearTimeout(this.hideTimer);
+  this.hideTimer=setTimeout(function(){if(!self.isOpen)self.menu.hidden=true;},REDUCED?0:170);
+  if(refocus)this.btn.focus({preventScroll:true});
+};
+Dropdown.prototype.choose=function(i){
+  var o=this.visible[i];if(!o||o.disabled)return;
+  var changed=String(o.value)!==String(this.value);
+  this.value=o.value;this.paint();this.close(true);
+  if(changed&&this.cfg.onChange)this.cfg.onChange(o.value,o);
+};
+Dropdown.prototype.onKey=function(e){
+  var k=e.key,self=this;
+  if(k==='Escape'){e.preventDefault();e.stopPropagation();this.close(true);return;}
+  if(k==='Tab'){this.close(false);return;}
+  if(k==='ArrowDown'||k==='ArrowUp'){
+    e.preventDefault();
+    var n=this.nextEnabled(this.active,k==='ArrowDown'?1:-1);
+    if(n>-1)this.setActive(n);return;
+  }
+  if(k==='Home'||k==='End'){
+    if(e.target===this.search)return;
+    e.preventDefault();
+    var t=k==='Home'?this.nextEnabled(-1,1):this.nextEnabled(this.visible.length,-1);
+    if(t>-1)this.setActive(t);return;
+  }
+  if(k==='Enter'||(k===' '&&e.target!==this.search)){
+    e.preventDefault();if(this.active>-1)this.choose(this.active);return;
+  }
+  if(e.target!==this.search&&k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    this.typeBuf+=k.toLowerCase();
+    clearTimeout(this.typeTimer);this.typeTimer=setTimeout(function(){self.typeBuf='';},600);
+    for(var i=0;i<this.visible.length;i++){
+      if(!this.visible[i].disabled&&this.visible[i].label.toLowerCase().indexOf(this.typeBuf)===0){this.setActive(i);break;}
+    }
+  }
+};
+// Global listeners: outside press closes; scroll/resize keep the floating menu attached to its trigger.
+document.addEventListener('pointerdown',function(e){
+  if(!openDD)return;
+  if(openDD.menu.contains(e.target)||openDD.btn.contains(e.target))return;
+  openDD.close(false);
+},true);
+window.addEventListener('resize',function(){if(openDD)openDD.position();});
+window.addEventListener('scroll',function(e){
+  if(!openDD)return;
+  if(openDD.menu.contains(e.target))return;
+  openDD.position();
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openDD)openDD.close(true);});
+
+/* ══ PRICING (same rules as the previous Boosting page) ══ */
+/* boost_prices may carry an optional `platform` column. A row with a platform applies to that platform only;
+   a row without one applies to the five original platforms (exactly how the table behaved before). Newer
+   platforms are priced only by rows that name them. */
+function platKey(v){return String(v||'').trim().toLowerCase();}
+function rowsFor(platform){
+  var pk=platKey(platform);
+  S._rf=S._rf||{};
+  if(S._rf[pk])return S._rf[pk];
+  var map={};
+  S.rows.forEach(function(r){
+    var rp=platKey(r.platform);
+    if(rp&&rp!==pk)return;
+    if(!rp&&!isCore(platform))return; /* new platforms never inherit generic prices: they need their own platform row */
+    var k=r.boost_type+'|'+r.refill_type;
+    if(!map[k]||(rp&&!platKey(map[k].platform)))map[k]=r;
+  });
+  return (S._rf[pk]=Object.keys(map).map(function(k){return map[k];}));
+}
+function rowFor(type,refill,platform){
+  var l=rowsFor(platform||S.platform);
+  for(var i=0;i<l.length;i++){if(l[i].boost_type===type&&l[i].refill_type===refill)return l[i];}
+  return null;
+}
+function rateFor(type,refill,platform){
+  var row=rowFor(type,refill,platform);
+  if(!row)return null;
+  var v=row.price_per_1000;
+  if(v===undefined||v===null||isNaN(Number(v)))return null;
+  return Number(v);
+}
+function costNgn(platform,type,refill,qty){
+  var r=rateFor(type,refill,platform);
+  if(r===null)return null;
+  return Math.round(r*qty/1000);
+}
+function currentCost(){return S.type&&S.refill?costNgn(S.platform,S.type,S.refill,S.qty):null;}
+
+/* Provider catalog index: which platform / type / refill combinations the provider really has.
+   Non-core platforms and their types are shown only when this index confirms them. */
+function isDefaultSvc(s){return s.type===undefined||s.type===null||String(s.type).toLowerCase()==='default';}
+function svcText(s){return ((s.name||'')+' '+(s.category||'')).toLowerCase();}
+function svcIsRefill(s){
+  var t=svcText(s);
+  if(s.refill===true||s.refill==='true')return true;
+  return /\brefill\b/.test(t)&&!/\b(no|non)[\s-]?refill\b/.test(t);
+}
+function buildIndex(catalog){
+  var idx={};
+  catalog.forEach(function(s){
+    if(!isDefaultSvc(s))return;
+    var t=svcText(s),r=svcIsRefill(s)?'r':'n',mn=Number(s.min),mx=Number(s.max);
+    PLATFORM_DEFS.forEach(function(d){
+      if(!d.re.test(t))return;
+      idx[d.name+'|*']=(idx[d.name+'|*']||0)+1;
+      Object.keys(TYPE_DEFS).forEach(function(ty){
+        if(!TYPE_DEFS[ty].test(t))return;
+        var k=d.name+'|'+ty+'|'+r;
+        idx[k]=(idx[k]||0)+1;
+        if(isFinite(mn)&&mn>0){var a=k+'|min';idx[a]=idx[a]===undefined?mn:Math.min(idx[a],mn);}
+        if(isFinite(mx)&&mx>0){var b=k+'|max';idx[b]=idx[b]===undefined?mx:Math.max(idx[b],mx);}
+      });
+    });
+  });
+  return idx;
+}
+function providerHas(platform,type,refill){
+  var ix=S.idx;
+  if(!ix)return false;
+  if(!ix[platform+'|*'])return false;
+  if(!TYPE_DEFS[type])return true; /* custom type: cannot be checked, trust the price table */
+  if(refill==='refill')return !!ix[platform+'|'+type+'|r'];
+  return !!(ix[platform+'|'+type+'|n']||ix[platform+'|'+type+'|r']);
+}
+function providerBounds(platform,type,refill){
+  var ix=S.idx;if(!ix||!TYPE_DEFS[type])return {min:null,max:null};
+  var ks=refill==='refill'?['r']:['n','r'],lo=null,hi=null;
+  ks.forEach(function(r){
+    var a=ix[platform+'|'+type+'|'+r+'|min'],b=ix[platform+'|'+type+'|'+r+'|max'];
+    if(a!==undefined&&(lo===null||a<lo))lo=a;
+    if(b!==undefined&&(hi===null||b>hi))hi=b;
+  });
+  return {min:lo,max:hi};
+}
+function visiblePlatforms(){
+  return PLATFORM_DEFS.filter(function(d){
+    if(d.core)return true;
+    /* new platform: provider must have it AND a price row must name it */
+    return !!(S.idx&&S.idx[d.name+'|*']>0&&S.rows.some(function(r){return platKey(r.platform)===platKey(d.name);}));
+  }).map(function(d){return d.name;});
+}
+function ensurePlatform(){
+  var v=visiblePlatforms();
+  if(v.indexOf(S.platform)<0)S.platform=v[0];
+}
+
+function availableTypes(){
+  var seen={},list=[];
+  rowsFor(S.platform).forEach(function(r){
+    if(seen[r.boost_type])return;
+    if(!isCore(S.platform)&&!(refillsRaw(r.boost_type).some(function(rf){return providerHas(S.platform,r.boost_type,rf);})))return;
+    seen[r.boost_type]=1;list.push(r.boost_type);
+  });
+  list.sort(function(a,b){
+    var ia=TYPE_ORDER.indexOf(a),ib=TYPE_ORDER.indexOf(b);
+    if(ia<0&&ib<0)return String(a).localeCompare(String(b));
+    if(ia<0)return 1;if(ib<0)return -1;return ia-ib;
+  });
+  return list;
+}
+function refillsRaw(type){
+  var seen={},list=[];
+  rowsFor(S.platform).forEach(function(r){if(r.boost_type===type&&!seen[r.refill_type]){seen[r.refill_type]=1;list.push(r.refill_type);}});
+  list.sort(function(a,b){if(a==='no_refill')return -1;if(b==='no_refill')return 1;if(a==='refill')return -1;if(b==='refill')return 1;return String(a).localeCompare(String(b));});
+  return list;
+}
+function refillsFor(type){
+  var l=refillsRaw(type);
+  if(isCore(S.platform))return l;
+  return l.filter(function(rf){return providerHas(S.platform,type,rf);});
+}
+/* Min / max come from the price row only when the table has such columns; otherwise from the provider catalog
+   (non-core platforms) or the quantity options. */
+function limitOf(row,which){
+  if(!row)return null;
+  var keys=which==='min'?['min_quantity','min_qty','min_order','min']:['max_quantity','max_qty','max_order','max'];
+  for(var i=0;i<keys.length;i++){var v=row[keys[i]];if(v!==undefined&&v!==null&&!isNaN(Number(v))&&Number(v)>0)return Number(v);}
+  return null;
+}
+function qtyBounds(){
+  var row=S.type&&S.refill?rowFor(S.type,S.refill):null;
+  var lo=limitOf(row,'min'),hi=limitOf(row,'max');
+  if(!isCore(S.platform)&&S.type&&S.refill){
+    var pb=providerBounds(S.platform,S.type,S.refill);
+    if(lo===null)lo=pb.min;else if(pb.min!==null)lo=Math.max(lo,pb.min);
+    if(hi===null)hi=pb.max;else if(pb.max!==null)hi=Math.min(hi,pb.max);
+  }
+  return {min:lo,max:hi,fromDb:lo!==null||hi!==null};
+}
+function qtyList(){
+  var b=qtyBounds();
+  var l=QUANTITIES.filter(function(q){return (b.min===null||q>=b.min)&&(b.max===null||q<=b.max);});
+  if(!l.length)l=QUANTITIES.slice();
+  if(S.qty&&l.indexOf(S.qty)<0&&!b.fromDb){l.push(S.qty);l.sort(function(a,b){return a-b;});}
+  return l;
+}
+function ensureQty(){
+  var l=qtyList();
+  if(l.indexOf(S.qty)<0)S.qty=l.reduce(function(a,b){return Math.abs(b-S.qty)<Math.abs(a-S.qty)?b:a;},l[0]);
+}
+
+/* ══ DROPDOWN INSTANCES ══ */
+var ddQty;
+function buildDropdowns(){
+  ddQty=new Dropdown($('ddQty'),{labelId:'lblQty',placeholder:'Select quantity',onChange:function(v){S.qty=+v;clearAlert();renderSummary();}});
+}
+
+/* ══ RENDER ══ */
+function renderPlatform(){
+  var g=$('platGrid');g.classList.remove('is-loading');
+  g.innerHTML=visiblePlatforms().map(function(p){
+    var on=p===S.platform;
+    return '<button type="button" class="pcard" role="radio" data-v="'+esc(p)+'" aria-checked="'+on+'" tabindex="'+(on?0:-1)+'">'+
+      '<span class="pc-ico">'+(PLAT_ICON[p]||'')+'</span><span class="pc-name">'+esc(plabel(p))+'</span></button>';
+  }).join('');
+}
+function minRate(t){
+  var best=null;refillsFor(t).forEach(function(r){var v=rateFor(t,r);if(v!==null&&(best===null||v<best))best=v;});
+  return best;
+}
+function renderType(){
+  var g=$('typeGrid'),st=S.pricesState;
+  if(st==='loading'){g.classList.add('is-loading');g.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>';return;}
+  g.classList.remove('is-loading');
+  if(st!=='ready'){g.innerHTML='';return;}
+  var types=availableTypes();
+  if(!types.length){g.innerHTML='<p class="tnone">No services are open for '+esc(plabel(S.platform))+' right now.</p>';return;}
+  g.innerHTML=types.map(function(t){
+    var on=t===S.type;
+    var r=S.refill&&rateFor(t,S.refill)!==null?rateFor(t,S.refill):minRate(t);
+    return '<button type="button" class="tcard" role="radio" data-v="'+esc(t)+'" aria-checked="'+on+'" tabindex="'+(on?0:-1)+'">'+
+      '<span class="tc-ico">'+(TYPE_ICON[t]||TYPE_ICON_FALLBACK)+'</span>'+
+      '<span class="tc-body"><b>'+esc(t)+'</b><small class="num">'+(r!==null?ngn(r)+' / 1k':'')+'</small></span></button>';
+  }).join('');
+}
+function renderQty(){
+  if(S.pricesState==='loading'){ddQty.setState('loading');return;}
+  ddQty.setOptions(qtyList().map(function(q){return {value:q,label:q.toLocaleString()};}));
+  ddQty.setValue(S.qty);
+  ddQty.setState(S.pricesState==='ready'?'ready':'empty','No quantities available');
+}
+function descHTML(refill){
+  var d=REFILL_DESC[refill];if(!d)return '';
+  return '<div class="desc-ico">'+svg('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>')+'</div><div class="desc-body"><b>'+esc(d.title)+'</b><p>'+esc(d.text)+'</p></div>';
+}
+function renderQuality(){
+  var seg=$('segQuality'),dsc=$('refillDesc'),info=$('svcInfo');
+  if(S.pricesState!=='ready'||!S.type){seg.innerHTML='';seg.classList.add('is-loading');dsc.hidden=true;info.hidden=true;return;}
+  seg.classList.remove('is-loading');
+  var opts=refillsFor(S.type);
+  seg.innerHTML=opts.map(function(o){
+    var r=rateFor(S.type,o);
+    return '<button type="button" role="radio" data-r="'+esc(o)+'" aria-checked="'+(o===S.refill)+'" tabindex="'+(o===S.refill?0:-1)+'">'+
+      '<span>'+esc(REFILL_LABEL[o]||humanize(o))+'</span>'+(r!==null?'<small class="num">'+ngn(r)+' / 1k</small>':'')+'</button>';
+  }).join('');
+  var h=descHTML(S.refill);
+  dsc.hidden=!h;dsc.innerHTML=h;
+  var rate=rateFor(S.type,S.refill),b=qtyBounds(),l=qtyList();
+  var mn=b.min!==null?b.min:l[0],mx=b.max!==null?b.max:l[l.length-1];
+  info.hidden=rate===null;
+  info.innerHTML=rate===null?'':
+    '<div><dt>Price</dt><dd class="num">'+ngn(rate)+' / 1,000</dd></div>'+
+    '<div><dt>Min order</dt><dd class="num">'+Number(mn).toLocaleString()+'</dd></div>'+
+    '<div><dt>Max order</dt><dd class="num">'+Number(mx).toLocaleString()+'</dd></div>';
+}
+function updatePlaceholder(){$('target').placeholder=(DEF_BY[S.platform]&&DEF_BY[S.platform].ph)||'Profile link or username';}
+function renderWallets(){
+  var b=S.bal;
+  $('walNgn').textContent=b.ngn===null?'\u00b7\u00b7\u00b7':ngn(b.ngn);
+  $('walUsd').textContent=b.usd===null?'\u00b7\u00b7\u00b7':usd(b.usd);
+  var usdBtn=document.querySelector('.wallet[data-w="usd"]');
+  var unavailable=!S.usdRate;
+  usdBtn.setAttribute('aria-disabled',unavailable?'true':'false');
+  usdBtn.style.opacity=unavailable?'.55':'';
+  usdBtn.style.cursor=unavailable?'not-allowed':'';
+  $('walUsdNote').textContent=unavailable?'USD pricing unavailable':'';
+  document.querySelectorAll('.wallet').forEach(function(w){
+    var on=w.getAttribute('data-w')===S.wallet;
+    w.setAttribute('aria-checked',on);w.tabIndex=on?0:-1;
+  });
+}
+function renderSummary(){
+  var cost=currentCost();
+  $('sumService').textContent=S.type?plabel(S.platform)+' '+S.type:'—';
+  $('sumQuality').textContent=S.refill?(REFILL_LABEL[S.refill]||humanize(S.refill)):'—';
+  $('sumQty').textContent=S.qty?S.qty.toLocaleString():'—';
+  var r=S.type&&S.refill?rateFor(S.type,S.refill):null;
+  $('sumRate').textContent=r!==null?ngn(r)+' per 1,000':'—';
+  var tg=$('target').value.trim();$('sumTarget').textContent=tg||'\u2014';
+  $('sumTotal').textContent=cost===null?'\u20a6 —':ngn(cost);
+  var alt=$('sumAlt');
+  if(cost!==null&&S.usdRate){alt.hidden=false;alt.textContent='\u2248 '+usd(ngnToUsd(cost));}else alt.hidden=true;
+  updateSubmit();
+}
+function updateSubmit(){
+  var ok=S.pricesState==='ready'&&S.type&&S.refill&&S.bal.ngn!==null&&!S.submitting;
+  $('submitBtn').disabled=!ok;
+  $('nextBtn').disabled=!(S.pricesState==='ready'&&S.type&&S.refill&&S.qty);
+}
+function renderState(){
+  var box=$('stateBox'),fs=$('formFields'),st=S.pricesState;
+  if(st==='ready'){box.hidden=true;box.innerHTML='';fs.disabled=false;return;}
+  fs.disabled=true;
+  if(st==='loading'){box.hidden=true;return;}
+  box.hidden=false;
+  if(st==='error'){
+    box.innerHTML='<div class="statebox">'+svg('<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>')+'<h2>Couldn\u2019t load prices</h2><p>Check your connection and try again. Orders are disabled until prices load.</p><button type="button" class="btn btn-primary btn-sm" style="width:auto" id="retryPrices">Try again</button></div>';
+    $('retryPrices').addEventListener('click',function(){retryPrices();});
+  }else{
+    box.innerHTML='<div class="statebox">'+svg('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>')+'<h2>No services available</h2><p>Boosting packages are not open for ordering at the moment. Please check back soon, or view your previous orders.</p><a class="btn btn-quiet btn-sm" style="width:auto" href="view-order.html?type=boosting">Order history</a></div>';
+  }
+}
+function renderAll(){
+  ensureQty();renderPlatform();renderType();renderQty();renderQuality();renderWallets();renderState();renderSummary();updatePlaceholder();
+}
+
+/* Keep the current selection valid after prices (re)load or the type changes */
+function ensureType(){
+  var types=availableTypes();
+  if(!types.length){S.type=null;S.refill=null;return;}
+  if(types.indexOf(S.type)<0)S.type=types[0];
+  ensureRefill();
+}
+function ensureRefill(){
+  if(!S.type){S.refill=null;return;}
+  var r=refillsFor(S.type);
+  if(!r.length){S.refill=null;return;}
+  if(r.indexOf(S.refill)<0)S.refill=r[0];
+}
+
+/* ══ DATA ══ */
+async function loadPrices(){
+  try{
+    var r=await sb.from('boost_prices').select('*').eq('active',true);
+    if(r.error)throw r.error;
+    S.rows=r.data||[];S.price={};S._rf={};
+    S.pricesState=S.rows.length?'ready':'empty';
+  }catch(e){
+    console.warn('loadPrices:',e&&e.message);
+    S.pricesState='error';
+  }
+  ensureType();
+}
+async function loadConfig(){
+  try{
+    var r=await sb.from('admin_config').select('key,value').eq('key','usd_to_ngn_rate').single();
+    if(r.data)S.usdRate=+r.data.value||0;
+  }catch(e){console.warn('loadConfig failed:',e&&e.message);}
+}
+async function fetchProfile(uid){
+  var r=await sb.from('profiles').select('*').eq('id',uid).single();
+  if(r.error){
+    if(r.error.code==='PGRST116')return r;
+    await new Promise(function(res){setTimeout(res,700);});
+    r=await sb.from('profiles').select('*').eq('id',uid).single();
+  }
+  return r;
+}
+function setBalances(p){
+  if(p.balance!==undefined)S.bal.ngn=+p.balance||0;
+  if(p.balance_usd!==undefined)S.bal.usd=+p.balance_usd||0;
+  renderWallets();updateSubmit();
+}
+async function retryPrices(){
+  S.pricesState='loading';renderAll();
+  await loadPrices();renderAll();
+}
+
+/* ══ REALTIME (same subscriptions the main app uses for wallet + boost prices) ══ */
+function subscribe(){
+  S.channels.push(sb.channel('boosting_profile_ch').on('postgres_changes',
+    {event:'UPDATE',schema:'public',table:'profiles',filter:'id=eq.'+S.user.id},
+    function(p){if(p.new)setBalances(p.new);}
+  ).subscribe());
+  S.channels.push(sb.channel('boosting_prices_ch').on('postgres_changes',
+    {event:'*',schema:'public',table:'boost_prices'},
+    function(){loadPrices().then(function(){renderAll();});}
+  ).subscribe());
+}
+
+/* ══ PROVIDER (via the existing smm-proxy Edge Function — logic moved unchanged) ══ */
+async function callSmmApi(action,payload){
+  try{
+    var res=await fetch(SMM_PROXY_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY},
+      body:JSON.stringify({action:action,payload:payload||{}})
+    });
+    var text=await res.text();
+    var data;try{data=JSON.parse(text);}catch(e){data={error:'Non-JSON response from proxy (HTTP '+res.status+'): '+text.slice(0,200)};}
+    if(!res.ok||data.error)return{success:false,message:(data.error||'Provider request failed')+' (HTTP '+res.status+')',data:data};
+    return{success:true,data:data};
+  }catch(e){return{success:false,message:e.message||'Network error contacting boost provider'};}
+}
+var _smmCache=null,_smmCacheTime=0;
+async function getSmmServicesCatalog(){
+  if(_smmCache&&(Date.now()-_smmCacheTime)<10*60*1000)return _smmCache;
+  var r=await callSmmApi('services',{});
+  if(!r.success||!Array.isArray(r.data)){console.error('Could not load SMM services catalog:',r.message,r.data);return null;}
+  _smmCache=r.data;_smmCacheTime=Date.now();
+  return _smmCache;
+}
+/* Builds the platform/type index from the provider catalog (cached 30 min in this browser so repeat visits stay light). */
+async function loadCatalogIndex(){
+  try{
+    var c=JSON.parse(localStorage.getItem('gd_boost_idx_v1')||'null');
+    if(c&&c.t&&Date.now()-c.t<30*60*1000&&c.i){S.idx=c.i;return true;}
+  }catch(e){}
+  var cat=await getSmmServicesCatalog();
+  if(!cat)return false;
+  S.idx=buildIndex(cat);
+  try{localStorage.setItem('gd_boost_idx_v1',JSON.stringify({t:Date.now(),i:S.idx}));}catch(e){}
+  return true;
+}
+async function resolveProviderService(platform,boostType,refillType,qty){
+  var catalog=await getSmmServicesCatalog();
+  if(!catalog)return null;
+  var def=DEF_BY[platform],tre=typeRe(boostType);
+  if(!def||!tre)return null;
+  var wantsRefill=refillType==='refill';
+  var matches=catalog.filter(function(s){
+    var t=svcText(s);
+    if(!def.re.test(t)||!tre.test(t))return false;
+    if(!isDefaultSvc(s))return false; /* only plain "link + quantity" services can be ordered automatically */
+    var mn=Number(s.min),mx=Number(s.max);
+    if(isFinite(mn)&&mn>0&&qty<mn)return false;
+    if(isFinite(mx)&&mx>0&&qty>mx)return false;
+    return true;
+  });
+  if(!matches.length)return null;
+  var refills=matches.filter(svcIsRefill),plain=matches.filter(function(s){return !svcIsRefill(s);});
+  /* A refill order is never fulfilled by a no-refill service. A no-refill order may use a refill service as a last resort. */
+  var pool=wantsRefill?refills:(plain.length?plain:refills);
+  return pool.length?pool[0]:null;
+}
+
+/* ══ SUBMIT ══ */
+function fieldError(msg){
+  var e=$('errTarget'),i=$('target');
+  e.hidden=!msg;e.textContent=msg||'';i.classList.toggle('invalid',!!msg);
+  if(msg)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');
+}
+function hostOk(host,list){host=String(host||'').toLowerCase();return list.some(function(h){return host===h||host.slice(-(h.length+1))==='.'+h;});}
+/* Returns {ok:true,value} or {ok:false,msg}. Followers / Subscribers / Members accept a profile link or @username (turned into a profile link); other services need a link. */
+function validateTarget(raw,platform,type){
+  var t=String(raw||'').trim();
+  if(!t)return{ok:false,msg:'Enter your profile link or username.'};
+  if(t.length>500)return{ok:false,msg:'That link is too long.'};
+  if(/\s/.test(t))return{ok:false,msg:'Remove the spaces from your link or username.'};
+  var looksUrl=/^https?:\/\//i.test(t),bare=!looksUrl&&/^[a-z0-9-]+(\.[a-z0-9-]+)+\/\S*/i.test(t);
+  if(looksUrl||bare){
+    var u;try{u=new URL(looksUrl?t:'https://'+t);}catch(e){return{ok:false,msg:'Enter a valid link.'};}
+    var hosts=DEF_BY[platform]&&DEF_BY[platform].hosts;
+    if(hosts&&!hostOk(u.hostname,hosts))return{ok:false,msg:'That doesn\u2019t look like a '+plabel(platform)+' link.'};
+    return{ok:true,value:looksUrl?t:'https://'+t};
+  }
+  var d=DEF_BY[platform];
+  if(USERNAME_TYPES.indexOf(type)<0)return{ok:false,msg:'Paste the full link to the post, video or page.'};
+  if(!d||!d.user)return{ok:false,msg:'Paste the full '+plabel(platform)+' link. A username isn\u2019t enough here.'};
+  if(!/^@?[A-Za-z0-9._]{1,60}$/.test(t))return{ok:false,msg:'Enter a valid username or profile link.'};
+  return{ok:true,value:d.user.replace('{u}',t.replace(/^@/,''))};
+}
+function setSubmitting(on){
+  S.submitting=on;
+  var c=$('cfConfirm');
+  c.innerHTML=on?'<span class="spin"></span>Processing\u2026':'Confirm &amp; pay';
+  c.disabled=on;$('cfCancel').disabled=on;
+  updateSubmit();
+}
+function openConfirm(ctx){
+  var wl=ctx.wallet==='usd'?'USD wallet':'NGN wallet';
+  var unit=rateFor(S.type,S.refill);
+  var rows=[
+    ['Platform',plabel(S.platform)],['Service',S.type],['Package',REFILL_LABEL[S.refill]||humanize(S.refill)],
+    ['Link / username',ctx.target],['Quantity',S.qty.toLocaleString()],
+    ['Unit price',unit!==null?ngn(unit)+' per 1,000':'\u2014'],['Pay with',wl]
+  ];
+  $('cfRows').innerHTML=rows.map(function(r){return '<div class="sum-row"><dt>'+esc(r[0])+'</dt><dd class="'+(r[0]==='Link / username'?'clip2':'num')+'">'+esc(r[1])+'</dd></div>';}).join('');
+  var d=descHTML(S.refill);$('cfDesc').hidden=!d;$('cfDesc').innerHTML=d;
+  $('cfTotal').textContent=ctx.wallet==='usd'?usd(ctx.cost):ngn(ctx.cost);
+  var alt=$('cfAlt');
+  if(ctx.wallet==='ngn'&&S.usdRate){alt.hidden=false;alt.textContent='\u2248 '+usd(ngnToUsd(ctx.cost));}else alt.hidden=true;
+  var m=$('confirmModal');m.hidden=false;document.body.classList.add('modal-open');
+  requestAnimationFrame(function(){m.classList.add('open');$('cfConfirm').focus({preventScroll:true});});
+}
+function closeConfirm(){
+  if(S.submitting)return;
+  var m=$('confirmModal');m.classList.remove('open');document.body.classList.remove('modal-open');
+  setTimeout(function(){if(!m.classList.contains('open'))m.hidden=true;},180);
+  var b=$('submitBtn');if(b&&!b.disabled)b.focus({preventScroll:true});
+}
+function forceCloseConfirm(){
+  var m=$('confirmModal');m.classList.remove('open');document.body.classList.remove('modal-open');m.hidden=true;
+}
+function selectWallet(w,quiet){
+  if(w==='usd'&&!S.usdRate){if(!quiet)toast('USD pricing is not available right now');return false;}
+  S.wallet=w;renderWallets();return true;
+}
+/* Same checks as before, now run before the confirmation sheet opens and again on confirm. */
+function validateOrder(){
+  clearAlert();fieldError('');
+  var tv=validateTarget($('target').value,S.platform,S.type);
+  if(!tv.ok){goStep(1,true);fieldError(tv.msg);$('target').focus();return null;}
+  var target=tv.value;
+  var platform=S.platform,type=S.type,refill=S.refill,qty=S.qty;
+  var bnd=qtyBounds();
+  if((bnd.min!==null&&qty<bnd.min)||(bnd.max!==null&&qty>bnd.max)){showAlert('err','Quantity must be between '+(bnd.min||0).toLocaleString()+' and '+(bnd.max?bnd.max.toLocaleString():'the maximum')+' for this service.');return null;}
+  var costN=costNgn(platform,type,refill,qty);
+  if(costN===null){showAlert('err','This service isn\u2019t available right now. Choose another type or quality.');return null;}
+  if(!(costN>0)){showAlert('err','This quantity is too small to price. Choose a larger quantity.');return null;}
+  var costU=ngnToUsd(costN);
+  var wallet=S.wallet;
+  var cost=wallet==='usd'?costU:costN;
+  if(wallet==='usd'&&cost===null){showAlert('err','USD pricing is not available right now. Pay with the NGN wallet instead.');return null;}
+
+  // Fast client-side pre-check for responsive UX only — the authoritative check is the atomic DB debit below.
+  var have=wallet==='usd'?(S.bal.usd||0):(S.bal.ngn||0);
+  if(have<cost){
+    var other=wallet==='usd'?'ngn':'usd';
+    var otherCost=other==='usd'?costU:costN;
+    var otherHave=other==='usd'?(S.bal.usd||0):(S.bal.ngn||0);
+    if(otherCost!==null&&otherHave>=otherCost&&selectWallet(other,true)){
+      showAlert('info','Not enough in your '+wallet.toUpperCase()+' wallet, so we switched to the '+other.toUpperCase()+' wallet. Review your order again to confirm.');
+    }else{
+      showAlert('err','Insufficient balance in either wallet.','<div class="a-act"><a class="btn btn-quiet btn-sm" href="add-funds.html">Add funds</a></div>');
+    }
+    return null;
+  }
+  return {target:target,platform:platform,type:type,refill:refill,qty:qty,costN:costN,costU:costU,wallet:wallet,cost:cost};
+}
+/* Step 2 button: validate, then open the confirmation sheet. Nothing is charged here. */
+function reviewOrder(){
+  if(S.submitting)return;
+  var ctx=validateOrder();
+  if(ctx)openConfirm(ctx);
+}
+/* Confirm button: re-validates with current balances, then runs the unchanged debit -> order -> provider -> refund flow. */
+async function submitOrder(){
+  if(S.submitting)return;
+  var ctx=validateOrder();
+  if(!ctx){forceCloseConfirm();return;}
+  var target=ctx.target,platform=ctx.platform,type=ctx.type,refill=ctx.refill,qty=ctx.qty,wallet=ctx.wallet,cost=ctx.cost;
+  setSubmitting(true);
+  var clientRef='boost_'+wallet+'_'+S.user.id+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+  try{
+    var title=platform+' '+type+' x'+qty.toLocaleString()+(refill==='refill'?' (Refill)':'');
+    var debitFn=wallet==='usd'?'debit_usd_wallet_for_purchase':'debit_wallet_for_purchase';
+    var dR=await sb.rpc(debitFn,{p_user_id:S.user.id,p_amount:cost,p_category:'purchase',p_title:title,p_client_ref:clientRef});
+    var dRow=Array.isArray(dR.data)?dR.data[0]:dR.data;
+    if(dR.error||!dRow||!dRow.success){
+      forceCloseConfirm();
+      showAlert('err',(dRow&&dRow.message)||(dR.error&&dR.error.message)||'Could not process payment. You have not been charged.');
+      toast('Payment failed. You have not been charged.','err');
+      return;
+    }
+    if(wallet==='usd')S.bal.usd=+dRow.new_balance||0;else S.bal.ngn=+dRow.new_balance||0;
+    renderWallets();
+
+    var bR=await sb.from('boost_orders').insert({
+      user_id:S.user.id,platform:platform,boost_type:type,
+      quantity:qty,target_url:target,amount:cost,currency:wallet,status:'pending',refill_type:refill
+    }).select().single();
+
+    if(!bR.data){
+      // Order record failed after a successful debit — refund immediately (same client_ref family, so no double refund).
+      var refundFn=wallet==='usd'?'credit_usd_wallet_refund':'credit_wallet_refund';
+      await sb.rpc(refundFn,{
+        p_user_id:S.user.id,p_amount:cost,p_category:'refund',
+        p_title:'Refund — Boost order could not be created',p_client_ref:'refund_'+clientRef
+      }).then(function(rR){
+        var rRow=Array.isArray(rR.data)?rR.data[0]:rR.data;
+        if(rRow&&rRow.new_balance!==undefined){if(wallet==='usd')S.bal.usd=+rRow.new_balance||0;else S.bal.ngn=+rRow.new_balance||0;renderWallets();}
+      });
+      forceCloseConfirm();
+      showAlert('err','Could not place your order. You have been refunded.');
+      toast('Order could not be created. Refunded.','err');
+      return;
+    }
+
+    // Try to place the real order with the provider right away by matching the provider's live catalog.
+    // If there is no confident match or the provider is unreachable, the order stays 'pending' for admin to
+    // send manually — payment is already recorded, nothing is lost.
+    var finalStatus='pending';
+    try{
+      var match=await resolveProviderService(platform,type,refill,qty);
+      if(match){
+        var smmR=await callSmmApi('add',{service:match.service,link:target,quantity:qty});
+        if(smmR.success&&smmR.data&&smmR.data.order){
+          finalStatus='processing';
+          await sb.from('boost_orders').update({
+            status:'processing',external_order_id:String(smmR.data.order),
+            provider_status:'Pending',last_synced_at:new Date().toISOString()
+          }).eq('id',bR.data.id);
+        }else{
+          console.warn('SMM auto-order failed, left as pending for manual processing:',smmR.message);
+        }
+      }else{
+        console.warn('No matching provider service found for',platform,type,refill,'- left as pending for manual processing');
+      }
+    }catch(pe){console.error('Provider step failed, order left for manual processing:',pe);}
+
+    S.lastOrder={id:bR.data.id,platform:platform,type:type,refill:refill,qty:qty,wallet:wallet,amount:cost,status:finalStatus};
+    $('target').value='';
+    forceCloseConfirm();
+    showDone();
+    toast('Order placed successfully','ok');
+  }catch(e){
+    forceCloseConfirm();
+    showAlert('err','Something went wrong while placing your order. Check your order history and wallet before trying again.');
+    toast('Something went wrong. Please check your order history.','err');
+  }finally{
+    setSubmitting(false);
+  }
+}
+function showDone(){
+  var o=S.lastOrder,id=String(o.id||'');
+  $('doneRows').innerHTML=
+    '<div class="sum-row"><dt>Order ID</dt><dd><button type="button" class="idcopy" id="copyId" aria-label="Copy order ID">'+esc(id.substring(0,8))+'…'+svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>')+'</button></dd></div>'+
+    '<div class="sum-row"><dt>Platform</dt><dd>'+esc(plabel(o.platform))+'</dd></div>'+
+    '<div class="sum-row"><dt>Type</dt><dd>'+esc(o.type)+'</dd></div>'+
+    '<div class="sum-row"><dt>Quality</dt><dd>'+esc(REFILL_LABEL[o.refill]||humanize(o.refill))+'</dd></div>'+
+    '<div class="sum-row"><dt>Quantity</dt><dd class="num">'+o.qty.toLocaleString()+'</dd></div>'+
+    '<div class="sum-row"><dt>Status</dt><dd>'+esc(humanize(o.status))+'</dd></div>'+
+    '<div class="sum-row"><dt>Amount paid</dt><dd class="num">'+(o.wallet==='usd'?usd(o.amount):ngn(o.amount))+'</dd></div>';
+  $('copyId').addEventListener('click',function(){
+    var done=function(){toast('Order ID copied');};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(id).then(done,function(){toast('Could not copy');});
+    else{try{var t=document.createElement('textarea');t.value=id;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done();}catch(e){toast('Could not copy');}}
+  });
+  var dd=descHTML(o.refill);$('doneDesc').hidden=!dd;$('doneDesc').innerHTML=dd;
+  resetRating();
+  showView('viewDone');
+}
+
+/* ══ STEPS ══ */
+function goStep(n,quiet){
+  S.step=n;
+  $('detailsCard').hidden=(n!==1);$('stepPay').hidden=(n!==2);
+  $('st1').className=n===1?'on':'past';$('st2').className=n===2?'on':'';
+  $('st1').removeAttribute('aria-current');$('st2').removeAttribute('aria-current');
+  $(n===1?'st1':'st2').setAttribute('aria-current','step');
+  $('pageSub').textContent=n===1?'Pick a service and add your link.':'Check your order, then choose how to pay.';
+  if(n===2){renderSummary();if(!quiet){try{history.pushState({gdStep:2},'');}catch(e){}}}
+  clearAlert();
+  if(!quiet||n===2)window.scrollTo(0,0);
+}
+function nextStep(){
+  clearAlert();fieldError('');
+  var tv=validateTarget($('target').value,S.platform,S.type);
+  if(!tv.ok){fieldError(tv.msg);$('target').focus();return;}
+  $('target').value=tv.value;
+  var c=costNgn(S.platform,S.type,S.refill,S.qty);
+  if(c===null){showAlert('err','This service isn\u2019t available right now. Choose another type or quality.');return;}
+  if(!(c>0)){showAlert('err','This quantity is too small to price. Choose a larger quantity.');return;}
+  goStep(2);
+}
+
+/* ══ RATING (shown after an order; saved with the order) ══ */
+function resetRating(){
+  S.rate={n:0,sent:false,busy:false};
+  setStars(0,true);$('rateMore').hidden=true;$('rateBody').value='';
+  $('rateBox').classList.remove('is-done');
+  $('rateSub').textContent='How was your experience? Your feedback helps us improve.';
+  var b=$('rateSend');b.disabled=false;b.textContent='Submit rating';
+}
+function setStars(n,silent){
+  if(S.rate&&S.rate.sent)return;
+  if(S.rate)S.rate.n=n;
+  Array.prototype.forEach.call($('stars').querySelectorAll('button'),function(b){
+    var v=+b.getAttribute('data-s');b.setAttribute('aria-checked',v===n);b.classList.toggle('on',v<=n);b.tabIndex=(n?v===n:v===1)?0:-1;
+  });
+  if(n&&!silent)$('rateMore').hidden=false;
+}
+async function sendRating(){
+  var r=S.rate;if(!r||r.sent||r.busy||!r.n||!S.lastOrder)return;
+  r.busy=true;var b=$('rateSend');b.disabled=true;b.textContent='Sending…';
+  var done=function(){
+    r.sent=true;$('rateMore').hidden=true;$('rateBox').classList.add('is-done');
+    Array.prototype.forEach.call($('stars').querySelectorAll('button'),function(x){x.disabled=true;});
+    $('rateSub').textContent='Thank you for rating this service.';
+  };
+  try{
+    var res=await sb.rpc('boost_submit_review',{p_order:S.lastOrder.id,p_rating:r.n,p_body:$('rateBody').value.trim()});
+    if(res.error){
+      var m=String(res.error.message||'');
+      if(/already/i.test(m)){done();return;}
+      toast(/function|schema cache|does not exist/i.test(m)?'Ratings aren\u2019t available right now':(m||'Could not send your rating'));
+      b.disabled=false;b.textContent='Submit rating';return;
+    }
+    done();
+  }catch(e){toast('Could not send your rating. Please try again.');b.disabled=false;b.textContent='Submit rating';}
+  finally{r.busy=false;}
+}
+
+/* ══ EVENTS ══ */
+function radioKeys(container,sel,activate){
+  container.addEventListener('keydown',function(e){
+    var k=e.key;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(k)<0)return;
+    var items=Array.prototype.slice.call(container.querySelectorAll(sel)).filter(function(b){return !b.disabled;});
+    var i=items.indexOf(document.activeElement);if(i<0)return;
+    e.preventDefault();
+    var n=items[(i+(k==='ArrowRight'||k==='ArrowDown'?1:-1)+items.length)%items.length];
+    n.focus();activate(n);
+  });
+}
+function wireEvents(){
+  $('orderForm').addEventListener('submit',function(e){e.preventDefault();if(S.submitting)return;if(S.step===2)reviewOrder();else nextStep();});
+  $('cfConfirm').addEventListener('click',submitOrder);
+  $('cfCancel').addEventListener('click',closeConfirm);
+  $('cfBack').addEventListener('click',closeConfirm);
+  document.addEventListener('keydown',function(e){
+    if($('confirmModal').hidden)return;
+    if(e.key==='Escape'){closeConfirm();return;}
+    if(e.key==='Tab'){
+      var f=[$('cfCancel'),$('cfConfirm')].filter(function(b){return !b.disabled;});if(!f.length){e.preventDefault();return;}
+      var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}
+      else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}
+    }
+  });
+  function pickPlatform(b){S.platform=b.getAttribute('data-v');ensureType();ensureQty();clearAlert();fieldError('');renderAll();var n=$('platGrid').querySelector('[aria-checked="true"]');if(n)n.focus();}
+  function pickType(b){S.type=b.getAttribute('data-v');ensureRefill();ensureQty();clearAlert();renderAll();var n=$('typeGrid').querySelector('[aria-checked="true"]');if(n)n.focus();}
+  $('platGrid').addEventListener('click',function(e){var b=e.target.closest('.pcard');if(b)pickPlatform(b);});
+  $('typeGrid').addEventListener('click',function(e){var b=e.target.closest('.tcard');if(b)pickType(b);});
+  radioKeys($('platGrid'),'.pcard',pickPlatform);
+  radioKeys($('typeGrid'),'.tcard',pickType);
+  $('nextBtn').addEventListener('click',nextStep);
+  $('editBtn').addEventListener('click',function(){if(history.state&&history.state.gdStep===2)history.back();else goStep(1,true);});
+  window.addEventListener('popstate',function(e){if(!$('viewForm').hidden)goStep((e.state&&e.state.gdStep)||1,true);});
+  $('stars').addEventListener('click',function(e){var b=e.target.closest('button[data-s]');if(b)setStars(+b.getAttribute('data-s'));});
+  radioKeys($('stars'),'button[data-s]',function(b){setStars(+b.getAttribute('data-s'));});
+  $('rateSend').addEventListener('click',sendRating);
+  goStep(1,true);
+  $('target').addEventListener('input',function(){fieldError('');});
+  $('segQuality').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-r]');if(!b)return;
+    S.refill=b.getAttribute('data-r');ensureQty();clearAlert();renderType();renderQty();renderQuality();renderSummary();
+  });
+  radioKeys($('segQuality'),'button[data-r]',function(b){S.refill=b.getAttribute('data-r');ensureQty();renderType();renderQty();renderQuality();renderSummary();var n=$('segQuality').querySelector('[aria-checked="true"]');if(n)n.focus();});
+  $('wallets').addEventListener('click',function(e){
+    var b=e.target.closest('.wallet');if(!b)return;
+    if(selectWallet(b.getAttribute('data-w')))clearAlert();
+  });
+  radioKeys($('wallets'),'.wallet',function(b){selectWallet(b.getAttribute('data-w'));var n=document.querySelector('.wallet[aria-checked="true"]');if(n)n.focus();});
+  $('againBtn').addEventListener('click',function(){clearAlert();setSubmitting(false);showView('viewForm');goStep(1,true);$('target').focus();});
+  window.addEventListener('pagehide',function(){try{sb.removeAllChannels();}catch(e){}});
+}
+
+/* ══ PREFILL (used by the Pet assistant hand-off: boosting.html?platform=&type=&qty=&target=) ══ */
+function applyPrefill(){
+  var p;try{p=new URLSearchParams(location.search);}catch(e){return;}
+  var plat=p.get('platform'),type=p.get('type'),qty=parseInt(p.get('qty'),10),target=p.get('target');
+  if(!plat&&!type&&!qty&&!target)return;
+  var did=false;
+  if(plat){var pl=plat.toLowerCase()==='x'?'twitter':plat.toLowerCase();var m=visiblePlatforms().filter(function(x){return x.toLowerCase()===pl;})[0];if(m){S.platform=m;did=true;}}
+  if(type){var t=availableTypes().filter(function(x){return String(x).toLowerCase()===type.toLowerCase();})[0];if(t){S.type=t;ensureRefill();did=true;}}
+  if(qty>0){S.qty=qty;did=true;}
+  if(target){$('target').value=target.slice(0,500);did=true;}
+  try{history.replaceState(null,'',location.pathname);}catch(e){}
+  if(did)showAlert('info','Your assistant request has been filled in. Review the details, then continue to payment.');
+}
+
+/* ══ BOOT ══ */
+async function boot(){
+  if(!window.supabase||!window.supabase.createClient){
+    fatal('Couldn\u2019t load the page','A required script didn\u2019t load. Check your connection and try again.',true);return;
+  }
+  try{
+    if(!sb)sb=window.supabase.createClient(SUPA_URL,SUPA_KEY);
+    setBoot('Checking your session…');
+    var ur=await sb.auth.getUser();
+    var user=ur.data&&ur.data.user;
+    if(!user){
+      var er=ur.error,transient=er&&(er.name==='AuthRetryableFetchError'||er.status===0||er.status>=500);
+      if(transient){fatal('You appear to be offline','We couldn\u2019t verify your session. Check your connection and try again.',true);return;}
+      try{await sb.auth.signOut();}catch(e){}
+      location.replace('login.html');return;
+    }
+    S.user=user;
+    // A signed-in visit counts as "entered the app", so Back to dashboard never bounces to landing.html.
+    try{sessionStorage.setItem('gd_entered_app','1');}catch(e){}
+
+    setBoot('Loading your wallet and prices…');
+    var res=await Promise.all([fetchProfile(user.id),loadPrices(),loadConfig()]);
+    var pr=res[0];
+    if(pr.error&&pr.error.code==='PGRST116'){location.replace('index.html');return;} // brand-new account: main app creates the profile row
+    if(pr.error||!pr.data){fatal('Couldn\u2019t load your account','We couldn\u2019t load your wallet right now. Please try again.',true);return;}
+    if(pr.data.status==='deactivated'){
+      try{await sb.auth.signOut();}catch(e){}
+      location.replace('login.html');return;
+    }
+    setBalances(pr.data);
+    subscribe();
+
+    buildDropdowns();
+    wireEvents();
+    S.booted=true;
+    applyPrefill();
+    renderAll();
+    showView('viewForm');
+    hideBoot();
+    /* Check the provider catalog in the background; extra platforms appear once it confirms them. */
+    loadCatalogIndex().then(function(ok){if(ok){ensurePlatform();ensureType();ensureQty();renderAll();}}).catch(function(){});
+  }catch(e){
+    console.error('boosting boot failed:',e);
+    fatal('Something went wrong','We couldn\u2019t load this page. Please try again.',true);
+  }
+}
+$('fatalRetry').addEventListener('click',function(){location.reload();});
+boot();
+})();
+</script>
+</body>
+</html>
