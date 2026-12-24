@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+/* Installed app never shows this page */
+(function(){var m=window.matchMedia;if(navigator.standalone===true||['standalone','minimal-ui','window-controls-overlay'].some(function(d){return m('(display-mode: '+d+')').matches})||document.referrer.indexOf('android-app://')===0)location.replace('index.html'+location.search+location.hash);
+/* Christmas: 24–31 Dec 2026, Nigeria time. Test with ?date=2027-01-01 */
+var t=new URLSearchParams(location.search).get('date'),n=t?Date.parse(t+'T12:00:00+01:00'):Date.now();
+if(n>=Date.parse('2026-12-24T00:00:00+01:00')&&n<Date.parse('2027-01-01T00:00:00+01:00')){document.documentElement.classList.add('xmas');if(!t)setInterval(function(){if(Date.now()>=Date.parse('2027-01-01T00:00:00+01:00'))document.documentElement.classList.remove('xmas')},30000)}
+try{var r=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,32);if(r)localStorage.setItem('gd_pending_ref_code',r)}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Global Digits — Your Digital World, Simplified.</title>
+<meta name="description" content="Virtual numbers, social media boosting, airtime, data, bills and gift cards in one platform. Install Global Digits on your device.">
+<link rel="canonical" href="https://globaldigits.shop/">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="favicon.ico?v=20261128">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261128">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Global Digits">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;color-scheme:dark}
+body{background:#000;color:#c9ccd1;font:400 15px/1.65 Sora,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.w{max-width:1080px;margin:auto;padding:0 20px}section{padding:72px 0;scroll-margin-top:60px}
+h1,h2,h3{color:#fff;line-height:1.15}h1,h2{background:linear-gradient(105deg,#fff 30%,#8d939c 60%,#eef0f3);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(38px,8vw,76px);letter-spacing:-.035em}h2{font-size:clamp(26px,4.5vw,40px);margin-bottom:14px}h3{font-size:16px;margin-bottom:6px}
+p{max-width:62ch}svg{width:28px;height:28px;fill:none;stroke:#dfe2e7;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{position:sticky;top:0;z-index:5;background:#000d;backdrop-filter:blur(10px);border-bottom:1px solid #22252a;padding-top:env(safe-area-inset-top)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:60px}.logo{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700}.logo img{width:34px;height:34px;object-fit:contain}
+.btn{display:inline-block;border:1px solid #777e88;border-radius:8px;padding:13px 22px;font:600 14px Sora,system-ui,sans-serif;color:#fff;background:none;cursor:pointer}
+.solid{background:linear-gradient(120deg,#fff,#aab0b9 55%,#e9ebee);color:#000;border-color:#fff}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;justify-content:center}
+.hero{text-align:center;padding:80px 0;background:radial-gradient(ellipse at 50% 0,#2b2f36,#000 68%);position:relative}.hero p{margin:18px auto 0}.hero>.w>img{width:88px;height:88px;object-fit:contain;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:28px}
+.card,details{background:linear-gradient(160deg,#15171b,#08090a);border:1px solid #2a2e34;border-radius:14px;padding:20px}a.card{transition:border-color .2s,transform .2s}a.card:hover{border-color:#cfd3d9;transform:translateY(-3px)}.card svg{margin-bottom:14px}
+.why{display:flex;gap:14px;padding:18px 0;border-top:1px solid #2a2e34}
+details{margin-top:12px}summary{cursor:pointer;color:#fff;font-weight:600}ol{padding-left:20px;margin:14px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}figure{border:2px solid #3a3f47;border-radius:18px;padding:22px 6px;text-align:center;font-size:12px}figure svg{width:38px;height:38px;margin-bottom:10px}
+#msg{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:460px;margin:auto;background:#fff;color:#000;padding:14px 18px;border-radius:10px;z-index:9}#msg:empty{display:none}
+footer{border-top:1px solid #2a2e34;padding:40px 0;font-size:13px}footer .row{justify-content:flex-start;gap:18px;margin:18px 0}
+.x{display:none!important}.xmas .x{display:block!important}
+.banner{background:linear-gradient(90deg,#7f858e,#f4f5f7,#7f858e);color:#000;text-align:center;padding:8px 14px;font-size:13px;font-weight:600}
+.orn{position:absolute;top:0;width:1px;background:#777e88}.orn:after{content:"";position:absolute;bottom:-34px;left:-17px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#aeb4bd 35%,#3d424a)}
+.flake{position:fixed;top:-20px;color:#fff;opacity:.45;pointer-events:none;z-index:4;animation:fall linear infinite}@keyframes fall{to{transform:translate(30px,105vh) rotate(360deg)}}
+.greet{text-align:center;border-block:1px solid #3a3f47;background:radial-gradient(ellipse,#23272e,#000 70%)}.greet p{margin:auto}
+@media(max-width:480px){nav .btn{padding:8px 12px}.orn{transform:scaleY(.6);transform-origin:top}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.flake{display:none}}
+
+body{font-size:13.5px}section{padding:52px 0}h1{font-size:clamp(30px,6vw,52px)}h2{font-size:clamp(21px,3.2vw,28px)}h3{font-size:14px}
+.hero{padding:52px 0}.hero>.w>img{width:66px;height:66px}
+.btn{padding:9px 16px;font-size:12.5px;border-radius:99px;transition:transform .15s,box-shadow .2s}.btn:hover{box-shadow:0 0 0 3px #ffffff22}.btn:active{transform:scale(.96)}.row{margin-top:22px;gap:10px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}.card,details{padding:14px;border-radius:12px}.card p{font-size:12px}
+svg{width:22px;height:22px}.card svg{margin-bottom:8px}.why{padding:12px 0}figure svg{width:28px;height:28px}
+nav .w{height:52px}section{scroll-margin-top:52px}.logo img{width:28px;height:28px}.tools{display:flex;gap:8px;align-items:center}
+.dots{width:34px;height:34px;border:1px solid #3a3f47;border-radius:50%;background:none;color:#fff;font:700 20px/1 system-ui;cursor:pointer}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(270px,82vw);border:0;border-left:1px solid #2a2e34;background:#0a0b0d;color:#c9ccd1;padding:calc(14px + env(safe-area-inset-top)) 16px 20px}
+dialog::backdrop{background:#000a}dialog[open]{animation:slide .22s ease-out}@keyframes slide{from{transform:translateX(100%)}}
+dialog a{display:block;padding:10px 4px;border-bottom:1px solid #1d2025}dialog .btn{width:100%;margin-top:10px;text-align:center}.close{float:right}
+
+/* brand + headline */
+.logo span{display:grid;line-height:1.15;font-size:13.5px;letter-spacing:.02em}.logo small{font-size:9px;font-weight:400;color:#8d939c}
+.hero h1{background:linear-gradient(100deg,#fff 20%,#7d848e 40%,#fff 52%,#c3c8cf 70%,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 7s linear infinite;font-size:clamp(32px,7vw,58px);letter-spacing:-.045em;padding-bottom:4px}@keyframes shine{to{background-position:-250% 0}}
+h2:after{content:"";display:block;width:36px;height:2px;margin-top:8px;background:linear-gradient(90deg,#fff,transparent)}.greet h2:after{margin-inline:auto}
+/* menu button: dots that become a cross */
+.dots{position:relative;transition:border-color .2s,background .2s}.dots:hover{border-color:#fff;background:#17191d}
+.dots i{position:absolute;left:14px;top:14px;width:4px;height:4px;border-radius:4px;background:#fff;transition:transform .25s,width .25s,left .25s}
+.dots i:nth-child(1){transform:translateY(-7px)}.dots i:nth-child(3){transform:translateY(7px)}.dots:hover i:nth-child(2){transform:scale(1.5)}
+.close i{left:9px;width:14px;height:2px;top:15px;animation:x1 .4s both}.close i:nth-child(1){transform:rotate(45deg)}.close i:nth-child(3){transform:rotate(-45deg);animation-name:x3}.close i:nth-child(2){display:none}
+@keyframes x1{from{left:14px;width:4px;transform:translateY(-7px)}}@keyframes x3{from{left:14px;width:4px;transform:translateY(7px)}}
+/* drawer */
+dialog[open]{border-radius:18px 0 0 18px;background:linear-gradient(165deg,#181a1f,#050506 60%);animation:slide .32s cubic-bezier(.2,.8,.2,1)}dialog.closing{animation:slide .22s ease-in reverse forwards}
+dialog nav{all:unset;display:block;clear:both}dialog nav a{display:flex;gap:10px;align-items:center;border-radius:8px;border:0;padding:9px 8px;animation:item .35s both;animation-delay:calc(var(--n)*35ms)}dialog nav a:hover{background:#22252b;color:#fff}dialog nav svg{width:16px;height:16px}@keyframes item{from{opacity:0;transform:translateX(24px)}}
+/* surfaces */
+.card,details{position:relative;box-shadow:inset 0 1px #ffffff12}a.card:hover{box-shadow:0 10px 28px #c9d0da1f}
+.card svg{width:34px;height:34px;padding:7px;border:1px solid #3a3f47;border-radius:10px;background:linear-gradient(145deg,#2b2f36,#0b0c0e)}
+.solid{position:relative;overflow:hidden}.solid:after{content:"";position:absolute;top:0;bottom:0;width:30px;left:-50px;background:#fff;transform:skewX(-20deg);transition:left .5s}.solid:hover:after{left:115%}
+summary{list-style:none;display:flex;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:18px;line-height:1;transition:transform .25s}details[open] summary:after{transform:rotate(45deg)}details[open]{border-color:#80868f}details[open]>:not(summary){animation:drop .3s both}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.apps{display:flex;justify-content:center;gap:10px;margin-top:30px}.apps a{padding:10px;border:1px solid #3a3f47;border-radius:14px;background:linear-gradient(145deg,#24272d,#08090a);animation:float 4s ease-in-out infinite}.apps a:nth-child(even){animation-delay:-2s}.apps svg{display:block}@keyframes float{50%{transform:translateY(-7px)}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.close i,dialog nav a{animation:none}}
+.find{width:100%;max-width:340px;margin-top:8px;padding:10px 14px;border:1px solid #3a3f47;border-radius:99px;background:#0c0d10;color:#fff;font:13px Sora,system-ui,sans-serif}
+[hidden]{display:none!important}#top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid #777e88;background:#0a0b0d;color:#fff;cursor:pointer}
+@media(display-mode:standalone),(display-mode:minimal-ui),(display-mode:window-controls-overlay){body{display:none}}
+
+.dots,.dots:hover{border:0;background:none}.dots:hover i{box-shadow:0 0 7px #fff}
+.login{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid transparent;background:linear-gradient(#0b0c0f,#0b0c0f) padding-box,linear-gradient(110deg,#fff,#555b64 40%,#fff 60%,#6a7079) border-box;background-size:100%,250% 100%;animation:edge 4s linear infinite}.login svg{width:15px;height:15px;transition:transform .2s}.login:hover svg{transform:translateX(3px)}@keyframes edge{to{background-position:0 0,-250% 0}}
+.banner{position:relative;overflow:hidden;background:linear-gradient(90deg,#08090b,#262a31,#08090b);border-bottom:1px solid #8d939c;padding:9px 12px}
+.banner:after{content:"";position:absolute;inset:0 auto 0 -30%;width:25%;background:linear-gradient(90deg,transparent,#ffffff40,transparent);animation:sweep 4.5s ease-in-out infinite}@keyframes sweep{60%,100%{left:120%}}
+.banner b{display:block;color:#fff;font-size:13px}.banner small{font-size:11px;color:#b9bec6}
+.banner span{position:absolute;top:50%;margin-top:-11px;color:#fff;font-size:16px;line-height:22px;animation:spin 6s linear infinite}.banner span:first-child{left:12px}.banner span:nth-of-type(2){right:12px;animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.login,.banner span{animation:none}.banner:after{display:none}}
+
+body>nav{position:relative;top:auto;background:none;border:0;backdrop-filter:none;margin-bottom:-64px}
+body>nav .w{height:64px;gap:10px;padding:0 14px}
+.logo{min-width:0;gap:8px}.logo img{width:32px;height:32px;flex:none}.logo span{white-space:nowrap;font-size:13px}.logo small{font-size:clamp(7.5px,2.3vw,9px)}
+.tools{flex:none;gap:2px}.login{padding:6px 11px;font-size:11.5px}
+.hero{padding-top:104px}.orn{top:60px}section{scroll-margin-top:0}
+</style>
+</head>
+<body id="home">
+<svg hidden><symbol id="sim" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM10 12h6v6h-6z"/></symbol><symbol id="up" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-8M15 7h5v5"/></symbol><symbol id="wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0118 0M6 13a9 9 0 0112 0M9.5 16.5a4 4 0 015 0M12 20h0"/></symbol><symbol id="tv" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 3l4 4 4-4"/></symbol><symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-12h-6z"/></symbol><symbol id="gift" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C8 7 6 3 9 3s3 4 3 4 0-4 3-4 1 4-3 4"/></symbol><symbol id="shop" viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 10l2-6h14l2 6zM10 21v-6h4v6"/></symbol><symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></symbol><symbol id="ok" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol></svg>
+<div class="x banner"><span aria-hidden="true">❄</span><b>Merry Christmas!</b><small>Our festive edition runs until 31 December.</small><span aria-hidden="true">❄</span></div>
+<nav><div class="w"><a class="logo" href="#home"><img src="logo.png?v=20261128" alt=""><span>Global Digits<small>Your Digital World, Simplified.</small></span></a><div class="tools"><a class="btn login" href="onboarding.html" data-go="index.html">Log in<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="dots" id="open" aria-label="Open menu"><i></i><i></i><i></i></button></div></div></nav>
+<dialog id="menu" aria-label="Menu"><button class="dots close" aria-label="Close menu"><i></i><i></i><i></i></button><h3>Menu</h3><nav><a href="#home" style="--n:0"><svg><use href="#shop"/></svg>Home</a><a href="#about" style="--n:1"><svg><use href="#ok"/></svg>About Us</a><a href="#services" style="--n:2"><svg><use href="#gift"/></svg>Services</a><a href="#features" style="--n:3"><svg><use href="#bolt"/></svg>Features</a><a href="#how" style="--n:4"><svg><use href="#up"/></svg>How it works</a><a href="#install" style="--n:5"><svg><use href="#plus"/></svg>Install App</a><a href="#faq" style="--n:6"><svg><use href="#sim"/></svg>FAQ</a><a href="support.html" style="--n:7"><svg><use href="#share"/></svg>Support</a><a href="policy.html" style="--n:8"><svg><use href="#ok"/></svg>Privacy & Terms</a><a href="#resell" style="--n:9"><svg><use href="#shop"/></svg>Resellers</a><a href="#community" style="--n:10"><svg><use href="#share"/></svg>Community</a></nav><button class="btn solid" data-install>Install Global Digits</button><a class="btn" href="onboarding.html" data-go="index.html">Log in or sign up</a></dialog>
+<main>
+<header class="hero">
+<i class="x orn" style="left:6%;height:110px"></i><i class="x orn" style="left:16%;height:55px"></i><i class="x orn" style="right:15%;height:70px"></i><i class="x orn" style="right:5%;height:140px"></i>
+<div class="w"><img src="logo.png?v=20261128" alt="Global Digits logo"><p class="x">❄ CHRISTMAS EDITION 2026 ❄</p><h1>Everything Digital.<br>One Platform.</h1>
+<p>Discover a smarter way to access digital services. Enjoy convenient access to virtual numbers, social media services, airtime, data, gift cards and more with Global Digits.</p>
+<div class="row"><button class="btn solid" data-install>Install Global Digits</button><a class="btn" href="#services">Explore Services</a></div><div class="apps"><a href="#services" aria-label="Virtual numbers"><svg><use href="#sim"/></svg></a><a href="#services" aria-label="Social boosting"><svg><use href="#up"/></svg></a><a href="#services" aria-label="Airtime and data"><svg><use href="#wifi"/></svg></a><a href="#services" aria-label="Electricity"><svg><use href="#bolt"/></svg></a><a href="#services" aria-label="Gift cards"><svg><use href="#gift"/></svg></a></div></div></header>
+<section id="about"><div class="w"><h2>Welcome to Global Digits</h2><p>Global Digits is an online digital services platform designed to make accessing everyday digital services easier and more convenient. Use one account to reach numbers, social media services, top-ups, bills and gift cards.</p></div></section>
+<section id="services"><div class="w"><h2>Everything You Need, In One Place.</h2><input class="find" id="find" type="search" placeholder="Search services" aria-label="Search services"><p id="none" role="status" hidden>No service matches that search.</p><div class="grid"><a class="card" data-go="index.html?page=numbers" href="onboarding.html"><svg><use href="#sim"/></svg><h3>Virtual Numbers</h3><p>Numbers for receiving verification codes.</p></a><a class="card" data-go="index.html?page=boost" href="onboarding.html"><svg><use href="#up"/></svg><h3>Social Media Boosting</h3><p>Grow your reach with followers, likes and views.</p></a><a class="card" data-go="index.html?page=vtu" href="onboarding.html"><svg><use href="#wifi"/></svg><h3>Airtime & Data</h3><p>Top up your phone or buy a data plan.</p></a><a class="card" data-go="index.html?page=vtu" href="onboarding.html"><svg><use href="#tv"/></svg><h3>Cable TV</h3><p>Renew DStv, GOtv and StarTimes.</p></a><a class="card" data-go="index.html?page=vtu" href="onboarding.html"><svg><use href="#bolt"/></svg><h3>Electricity Payments</h3><p>Buy prepaid tokens or pay postpaid bills.</p></a><a class="card" data-go="giftcard.html" href="onboarding.html"><svg><use href="#gift"/></svg><h3>Gift Cards</h3><p>Exchange your gift cards.</p></a><a class="card" data-go="reseller.html" href="onboarding.html"><svg><use href="#shop"/></svg><h3>Reseller Plans</h3><p>Open your own storefront and earn.</p></a></div></div></section>
+<section><div class="w"><h2>Why Global Digits?</h2><div class="grid"><div class="why"><svg><use href="#bolt"/></svg><div><h3>Convenient services</h3><p>Handle everyday digital needs online.</p></div></div><div class="why"><svg><use href="#ok"/></svg><div><h3>Simple to use</h3><p>Clear menus take you to what you need.</p></div></div><div class="why"><svg><use href="#plus"/></svg><div><h3>One platform</h3><p>Several services under a single account.</p></div></div><div class="why"><svg><use href="#sim"/></svg><div><h3>Any device</h3><p>Use it on your phone, tablet or computer.</p></div></div></div></div></section>
+<section id="features"><div class="w"><h2>Built into your account</h2><div class="grid"><div class="card"><svg><use href="#plus"/></svg><h3>Wallet funding</h3><p>Add funds once and pay from your balance.</p></div><div class="card"><svg><use href="#ok"/></svg><h3>Order tracking</h3><p>Check your orders in one place.</p></div><div class="card"><svg><use href="#up"/></svg><h3>Transaction history</h3><p>Review your past payments.</p></div><div class="card"><svg><use href="#gift"/></svg><h3>Refer & Earn</h3><p>Invite friends through your referral link.</p></div><div class="card"><svg><use href="#sim"/></svg><h3>Service search</h3><p>Find the service you need quickly.</p></div><div class="card"><svg><use href="#share"/></svg><h3>Support</h3><p>Reach the team when you need help.</p></div></div></div></section>
+<section id="how"><div class="w"><h2>How it works</h2><div class="grid"><div class="card"><h3>1. Create an account</h3><p>Sign up or log in.</p></div><div class="card"><h3>2. Add funds</h3><p>Top up your wallet.</p></div><div class="card"><h3>3. Choose a service</h3><p>Place your order and follow it in the app.</p></div></div><div class="row" style="justify-content:flex-start"><a class="btn solid" href="onboarding.html" data-go="index.html">Get started</a></div></div></section>
+<section id="install"><div class="w"><h2>Install Global Digits on Your Device</h2><p>Get quick access to Global Digits by installing our Progressive Web App. Enjoy an app-like experience directly from your home screen.</p>
+<details id="g-android"><summary>Install on Android</summary><ol><li>Open globaldigits.shop in a supported browser such as Chrome.</li><li>Tap Install Global Digits.</li><li>Accept the installation prompt.</li><li>Wait for installation to finish.</li><li>Open Global Digits from your home screen or app drawer.</li></ol><button class="btn solid" data-install>Install App</button></details>
+<details id="g-ios"><summary>Install on iPhone or iPad</summary><ol><li>Open globaldigits.shop in Safari.</li><li>Tap the Share icon.</li><li>Select Add to Home Screen.</li><li>Tap Add to confirm.</li><li>Open Global Digits from your home screen.</li></ol><div class="steps"><figure><svg><use href="#share"/></svg><figcaption>1. Tap Share in Safari</figcaption></figure><figure><svg><use href="#plus"/></svg><figcaption>2. Add to Home Screen</figcaption></figure><figure><svg><use href="#ok"/></svg><figcaption>3. Tap Add</figcaption></figure></div></details>
+<details id="g-desktop"><summary>Install on Desktop</summary><ol><li>Open globaldigits.shop in Chrome or Edge.</li><li>Click the install icon in the address bar, or the button below.</li><li>Confirm the installation.</li><li>Open Global Digits from your desktop or applications menu.</li></ol><p>On a Mac with Safari, choose File, then Add to Dock.</p><br><button class="btn solid" data-install>Install Global Digits</button></details></div></section>
+<section id="resell"><div class="w"><h2>Sell with your own storefront</h2><p>Reseller Plans let you open a storefront and earn from the services you sell.</p><div class="row" style="justify-content:flex-start"><a class="btn solid" data-go="reseller.html" href="onboarding.html">Become a reseller</a></div></div></section>
+<section id="community"><div class="w"><h2>Stay connected</h2><p>Follow Global Digits for updates, or share this page with a friend.</p><div class="row" style="justify-content:flex-start"><a class="btn" href="https://whatsapp.com/channel/0029VbBO4Vv1Xquebx3ihw2d" target="_blank" rel="noopener">WhatsApp channel</a><a class="btn" href="https://www.instagram.com/globaldigitsatshop" target="_blank" rel="noopener">Instagram</a><a class="btn" href="https://www.tiktok.com/@global.digits" target="_blank" rel="noopener">TikTok</a><button class="btn solid" id="shareBtn">Share Global Digits</button></div></div></section>
+<section id="faq"><div class="w"><h2>Questions</h2><details><summary>Do I need to install the app?</summary><p>No. You can use Global Digits in your browser. Installing adds a home screen shortcut with an app-like view.</p></details><details><summary>Do I need an account?</summary><p>Yes. Sign up or log in to order services.</p></details><details><summary>Which devices can I use?</summary><p>Android, iPhone, iPad and desktop.</p></details><details><summary>Where do I get help?</summary><p>Open Support, or use the contacts below.</p></details><div class="row" style="justify-content:flex-start"><a class="btn" href="https://wa.me/2349047591979">WhatsApp</a><a class="btn" href="https://t.me/globaldigits0">Telegram</a><a class="btn" href="mailto:globaldigitssupportteam@gmail.com">Email us</a></div></div></section>
+<section class="x greet"><div class="w"><h2>❄ Merry Christmas from Global Digits! ❄</h2><p>Thank you for being part of the Global Digits community. We wish you a beautiful Christmas filled with happiness and memorable moments.</p></div></section>
+</main>
+<footer><div class="w"><h3>Global Digits</h3><p>Your Digital World, Simplified.</p><div class="row"><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#install">Install App</a><a href="support.html">Support</a><a href="policy.html">Privacy Policy</a><a href="policy.html">Terms of Service</a></div><p>Abia State, Nigeria.<br>© 2026 Global Digits. All Rights Reserved.</p></div></footer>
+<button id="top" aria-label="Back to top" hidden>↑</button>
+<div id="msg" role="status"></div>
+<script>
+(function(){
+var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/android/i.test(ua),
+inApp=/FBAN|FBAV|Instagram|TikTok|musical_ly|Line\/|; wv\)/i.test(ua),dp=null,installed=false,timer;
+var guide=document.getElementById(ios?'g-ios':android?'g-android':'g-desktop');guide.open=true;
+function say(t){var m=document.getElementById('msg');m.textContent=t;clearTimeout(timer);timer=setTimeout(function(){m.textContent=''},8000)}
+function store(v){try{v?localStorage.setItem('gd_installed','1'):localStorage.removeItem('gd_installed')}catch(e){}}
+try{installed=localStorage.getItem('gd_installed')==='1'}catch(e){}
+function label(){document.querySelectorAll('[data-install]').forEach(function(b){b.textContent=installed?'Already installed':'Install Global Digits'})}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;installed=false;store(false);label()});
+addEventListener('appinstalled',function(){dp=null;installed=true;store(true);label();say('Installed. Open Global Digits from your home screen or apps menu.')});
+function manual(text){guide.open=true;guide.scrollIntoView();say(text)}
+document.querySelectorAll('[data-install]').forEach(function(b){b.onclick=async function(){
+ if(dp){var p=dp;dp=null;try{await p.prompt();var c=await p.userChoice;if(c.outcome!=='accepted')say('Installation cancelled. Reload the page to try again.')}catch(e){manual('Use your browser menu to install the app.')}return}
+ if(installed)return say('Global Digits is already installed. Open it from your home screen or apps menu.');
+ if(inApp)return manual('Open globaldigits.shop in '+(ios?'Safari':'Chrome')+' first. This in-app browser may not install apps.');
+ if(ios)return manual('Tap Share, then Add to Home Screen.');
+ manual(android?'Open your browser menu and tap Install app or Add to Home screen.':'Use the install icon in the address bar or your browser menu. No option? Try Chrome or Edge.');
+}});
+label();
+var menu=document.getElementById('menu');document.getElementById('open').onclick=function(){menu.showModal()};
+function shut(){menu.classList.add('closing');setTimeout(function(){menu.classList.remove('closing');menu.close()},200)}
+menu.addEventListener('cancel',function(e){e.preventDefault();shut()});
+menu.addEventListener('click',function(e){if(e.target===menu||e.target.closest('a,button'))shut()});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})});document.querySelectorAll('main section>.w').forEach(function(el){el.classList.add('reveal');io.observe(el)})}
+var find=document.getElementById('find');find.oninput=function(){var q=find.value.trim().toLowerCase(),hits=0;document.querySelectorAll('#services .card').forEach(function(c){c.hidden=c.textContent.toLowerCase().indexOf(q)<0;if(!c.hidden)hits++});document.getElementById('none').hidden=hits>0};
+var top_=document.getElementById('top');top_.onclick=function(){scrollTo({top:0})};addEventListener('scroll',function(){top_.hidden=scrollY<600},{passive:true});
+document.getElementById('shareBtn').onclick=function(){var u='https://globaldigits.shop/';if(navigator.share)navigator.share({title:'Global Digits',url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){say('Link copied.')},function(){say(u)});else say(u)};
+var signed=false;try{signed=Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)})}catch(e){}
+if(signed)document.querySelectorAll('[data-go]').forEach(function(a){a.href=a.dataset.go});
+if(document.documentElement.classList.contains('xmas'))for(var i=0;i<22;i++){var f=document.createElement('span');f.className='x flake';f.textContent=i%3?'•':'❄';f.style.cssText='left:'+Math.random()*96+'%;animation-duration:'+(9+Math.random()*10)+'s;animation-delay:-'+Math.random()*15+'s';document.body.appendChild(f)}
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(function(){})});
+})();
+</script>
+<script>
+document.querySelectorAll('img[src^="logo.png"]').forEach(function(i){var alt=['https://globaldigits.shop/logo.png?v=20261128','https://globaldigits.shop/android-chrome-192x192.png?v=20261128','/android-chrome-192x192.png?v=20261128'];
+function f(){if(alt.length){i.src=alt.pop();return}i.onerror=null;i.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#16181c" stroke="#c9ccd1" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="700" fill="#fff">GD</text></svg>')}i.onerror=f;if(i.complete&&!i.naturalWidth)f()});
+</script>
+</body>
+</html>
